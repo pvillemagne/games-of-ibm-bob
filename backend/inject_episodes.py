@@ -73,7 +73,7 @@ EPISODES = [
         "house_motto":    "La puissance éprouvée. L'avenir assuré.",
         "category":       "mainframe",
         "youtube_id":     "o3CinZ80Q7I",   # ✅ disponible
-        "box_url":        "",               # ⏳ à renseigner — lien Box.com de téléchargement
+        "box_url":        "https://app.box.com/s/ymfi49rq9c82lc8ydqb5y5ga3bz5axpq",
         "published":      True,
     },
     {
