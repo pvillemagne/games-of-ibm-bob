@@ -18,8 +18,8 @@ const HOUSES_SEASON_1 = [
     { key: 'maximo',      label: 'Royaume IBM Maximo',             icon: '🏰', color: '#b45309', borderColor: '#fbbf24', motto: 'Gardiens des actifs. Maîtres de la maintenance.' },
     { key: 'cobol',       label: 'Royaume Modernisation',            icon: '⚙️', color: '#1d4ed8', borderColor: '#60a5fa', motto: 'Moderniser le passé. Construire l\'avenir.' },
     { key: 'transition',  label: 'Royaume Transformation Numérique', icon: '🔮', color: '#7c5cd8', borderColor: '#c4b5fd', motto: 'Moderniser. Transformer. Gouverner.' },
-    // Royaumes encore scellés (révélés au fil des épisodes 6→12)
-    { key: null, label: '???', icon: '🔒', color: '#1a1a2e', borderColor: '#2a2a4a', motto: 'Épisode 6 — Le royaume sera révélé…', sealed: true },
+    { key: 'api',         label: 'Royaume des API',                  icon: '🔗', color: '#0891b2', borderColor: '#22d3ee', motto: 'Connecter. Intégrer. Accélérer.' },
+    // Royaumes encore scellés (révélés au fil des épisodes 7→12)
     { key: null, label: '???', icon: '🔒', color: '#1a1a2e', borderColor: '#2a2a4a', motto: 'Épisode 7 — Le royaume sera révélé…', sealed: true },
     { key: null, label: '???', icon: '🔒', color: '#1a1a2e', borderColor: '#2a2a4a', motto: 'Épisode 8 — Le royaume sera révélé…', sealed: true },
     { key: null, label: '???', icon: '🔒', color: '#1a1a2e', borderColor: '#2a2a4a', motto: 'Épisode 9 — Le royaume sera révélé…', sealed: true },
@@ -166,6 +166,7 @@ const Api = {
             'transition':  'badge--spinoff',
             'maximo':      'badge--house-maximo',
             'cobol':       'badge--house-cobol',
+            'api':         'badge--house-api',
         };
         return map[(house || '').toLowerCase()] || 'badge--category';
     },

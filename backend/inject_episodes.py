@@ -141,15 +141,16 @@ EPISODES = [
     },
     {
         "episode_number": 6,
-        "title":          "Le Sixième Royaume",
-        "description":    "Saison 1, Épisode 6 — Un nouveau royaume se révèle…",
+        "title":          "Le Royaume des API remporte une bataille !",
+        "description":    "",               # ⏳ à renseigner
         "season":         1,
-        "house":          "",               # ⏳ à renseigner
-        "house_color":    "#1a1a2e",
-        "house_icon":     "🔒",
-        "house_motto":    "Épisode 6 — Le royaume sera révélé…",
-        "category":       "",               # ⏳ à renseigner
+        "house":          "api",
+        "house_color":    "#0891b2",
+        "house_icon":     "🔗",
+        "house_motto":    "Connecter. Intégrer. Accélérer.",
+        "category":       "api",
         "youtube_id":     "",               # ⏳ à renseigner
+        "box_url":        "",               # ⏳ à renseigner
         "published":      False,
     },
     {
