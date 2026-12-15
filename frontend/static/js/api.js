@@ -15,8 +15,8 @@ const HOUSES_SEASON_1 = [
     { key: 'ibm bob',     label: 'Royaume IBM Bob',      icon: '👑', color: '#c9a84c', borderColor: '#e8d070', motto: 'Votre copilote IA pour tout construire' },
     { key: 'ibm i',       label: 'Royaume IBM i',        icon: '🏛️', color: '#00a07a', borderColor: '#34d399', motto: 'La puissance éprouvée. L\'avenir assuré.' },
     { key: 'mainframe',   label: 'Royaume Mainframe',    icon: '⚡', color: '#1a6b4a', borderColor: '#22c55e', motto: 'Les gardiens de la puissance éprouvée.' },
-    // Royaumes encore scellés (révélés au fil des épisodes 4→12)
-    { key: null, label: '???', icon: '🔒', color: '#1a1a2e', borderColor: '#2a2a4a', motto: 'Épisode 4 — Le royaume sera révélé…', sealed: true },
+    { key: 'maximo',      label: 'Royaume IBM Maximo',   icon: '🏰', color: '#b45309', borderColor: '#fbbf24', motto: 'Gardiens des actifs. Maîtres de la maintenance.' },
+    // Royaumes encore scellés (révélés au fil des épisodes 5→12)
     { key: null, label: '???', icon: '🔒', color: '#1a1a2e', borderColor: '#2a2a4a', motto: 'Épisode 5 — Le royaume sera révélé…', sealed: true },
     { key: null, label: '???', icon: '🔒', color: '#1a1a2e', borderColor: '#2a2a4a', motto: 'Épisode 6 — Le royaume sera révélé…', sealed: true },
     { key: null, label: '???', icon: '🔒', color: '#1a1a2e', borderColor: '#2a2a4a', motto: 'Épisode 7 — Le royaume sera révélé…', sealed: true },
@@ -163,6 +163,7 @@ const Api = {
             'ibm bob':     'badge--house-ibmbob',
             'dev':         'badge--house-dev',
             'transition':  'badge--spinoff',
+            'maximo':      'badge--house-maximo',
         };
         return map[(house || '').toLowerCase()] || 'badge--category';
     },

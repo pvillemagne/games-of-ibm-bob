@@ -1206,7 +1206,8 @@ button { cursor: pointer; border: none; background: none; }
 .badge--house-ibmbob     { background: rgba(201,168,76,0.12); color: #e8d070;  border: 1px solid rgba(201,168,76,0.35); }
 .badge--house-dev        { background: rgba(227,76,38,0.15);  color: #f87171;  border: 1px solid rgba(227,76,38,0.35); }
 
-.badge--spinoff { background: rgba(139,92,246,0.15); color: #c4b5fd; border: 1px solid rgba(139,92,246,0.4); }
+.badge--spinoff      { background: rgba(139,92,246,0.15); color: #c4b5fd; border: 1px solid rgba(139,92,246,0.4); }
+.badge--house-maximo { background: rgba(180,83,9,0.15);   color: #fbbf24; border: 1px solid rgba(180,83,9,0.4); }
 
 /* Badge numéro d'épisode (coin sup. gauche de la thumbnail) */
 .ep-badge {

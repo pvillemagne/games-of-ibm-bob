@@ -101,17 +101,22 @@ EPISODES = [
     # ── SAISON 1 (suite) ──────────────────────────────────────────────────────
     {
         "episode_number": 4,
-        "title":          "La Forteresse Mainframe",
-        "description":    "Saison 1, Épisode 4 — Explorez le Royaume Mainframe : IBM Z, "
-                          "la puissance éprouvée au service du futur.",
+        "title":          "Le Royaume IBM Maximo, le Gardien des Actifs !",
+        "description":    "⚔️ Découvrez comment l'alliance entre IBM Bob et IBM Maximo révolutionne "
+                          "la gestion des actifs, accélère les diagnostics, optimise la maintenance "
+                          "et améliore la productivité des équipes grâce à l'IA générative.\n\n"
+                          "🚀 Avec Katia Luce (IBM) et Patrice Villemagne (Arrow ECS France), "
+                          "explorez les synergies entre IBM Bob et IBM Maximo à travers des cas "
+                          "d'usage, des démonstrations concrètes et des retours d'expérience !",
         "season":         1,
-        "house":          "mainframe",
-        "house_color":    "#00a07a",
-        "house_icon":     "🏛️",
-        "house_motto":    "La puissance éprouvée. L'avenir assuré.",
-        "category":       "mainframe",
-        "youtube_id":     "",               # ⏳ à renseigner
-        "published":      False,
+        "house":          "maximo",
+        "house_color":    "#b45309",
+        "house_icon":     "🏰",
+        "house_motto":    "Gardiens des actifs. Maîtres de la maintenance.",
+        "category":       "maximo",
+        "youtube_id":     "W5J-2NbEkA8",   # ✅ disponible
+        "box_url":        "https://app.box.com/s/fafuj3f5vjhxfxugsxf34y79n3nb2ulx",
+        "published":      True,
     },
     {
         "episode_number": 5,
