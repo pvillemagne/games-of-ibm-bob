@@ -120,17 +120,24 @@ EPISODES = [
     },
     {
         "episode_number": 5,
-        "title":          "Le Grimoire du Développeur",
-        "description":    "Saison 1, Épisode 5 — Entrez dans le Royaume Dev : générer, "
-                          "expliquer, optimiser et déployer avec IBM.",
+        "title":          "La transformation du Royaume COBOL vers Java !",
+        "description":    "⚔️ Découvrez comment IBM Bob accompagne la modernisation des applications "
+                          "COBOL vers Java, facilite la rétro-documentation, préserve la logique "
+                          "métier et accélère la transformation du code grâce à l'IA générative et "
+                          "agentique.\n\n"
+                          "🚀 Avec Alain Airom (IBM) et Patrice Villemagne (Arrow ECS France), "
+                          "explorez comment IBM Bob simplifie l'analyse du code historique, la "
+                          "génération de code Java et les tests à travers des cas d'usage et des "
+                          "démonstrations concrètes !",
         "season":         1,
-        "house":          "dev",
-        "house_color":    "#e34c26",
-        "house_icon":     "💻",
-        "house_motto":    "Générer. Expliquer. Optimiser. Déployer.",
-        "category":       "dev",
-        "youtube_id":     "",               # ⏳ à renseigner
-        "published":      False,
+        "house":          "cobol",
+        "house_color":    "#1d4ed8",
+        "house_icon":     "⚙️",
+        "house_motto":    "Moderniser le passé. Construire l'avenir.",
+        "category":       "cobol",
+        "youtube_id":     "fwpz_NIVX5s",   # ✅ disponible
+        "box_url":        "https://app.box.com/s/pkhaiouk77zqyvs0g0muelald68erqqa",
+        "published":      True,
     },
     {
         "episode_number": 6,
