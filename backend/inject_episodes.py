@@ -98,6 +98,29 @@ EPISODES = [
         "box_url":        "https://app.box.com/s/1znhm73hnbi9eisojj2znnwmclmy7sgp",
         "published":      True,
     },
+    {
+        "episode_number": 6,              # position après Ép.6 (sortKey = 6*10+5 = 65)
+        "season":         0,              # 0 = spin-off
+        "title":          "La souveraineté entre les Royaumes !",
+        "description":    "⚔️ Découvrez comment IBM Bob On-Premises associe la puissance de l'IA "
+                          "générative et agentique aux exigences de souveraineté numérique, de "
+                          "sécurité et de confidentialité des données, tout en accélérant la "
+                          "modernisation des applications.\n\n"
+                          "🚀 Avec Alain Airom (IBM) et Patrice Villemagne (Arrow ECS France), "
+                          "explorez les avantages d'IBM Bob On-Premises pour garder le contrôle "
+                          "de votre infrastructure, protéger votre patrimoine applicatif et "
+                          "améliorer la productivité des développeurs à travers des cas d'usage "
+                          "et des démonstrations concrètes !",
+        "house":          "souverainete",
+        "house_color":    "#be185d",
+        "house_icon":     "🛡️",
+        "house_motto":    "Souveraineté. Sécurité. Confidentialité.",
+        "category":       "spinoff",
+        "tags":           "spinoff,spinoff_number=2,souveraineté,on-premises,sécurité,IBM Bob",
+        "youtube_id":     "efh_dqkZQis",  # ✅ disponible
+        "box_url":        "https://app.box.com/s/wlxr4eayooeyxs3l49hejiwz2w66ip0o",
+        "published":      True,
+    },
     # ── SAISON 1 (suite) ──────────────────────────────────────────────────────
     {
         "episode_number": 4,
