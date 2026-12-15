@@ -4,7 +4,8 @@
  */
 
 // Extrait l'ID vidéo depuis l'URL /video/{id}
-const VIDEO_ID = parseInt(window.location.pathname.split('/').pop(), 10);
+const _pathParts = window.location.pathname.replace(/\/$/, '').split('/');
+const VIDEO_ID = parseInt(_pathParts[_pathParts.length - 1], 10);
 const OPEN_DOWNLOAD = new URLSearchParams(window.location.search).has('download');
 
 document.addEventListener('DOMContentLoaded', async () => {
