@@ -63,17 +63,18 @@ EPISODES = [
     },
     {
         "episode_number": 3,
-        "title":          "L'Alliance Orchestrate",
-        "description":    "Saison 1, Épisode 3 — Découvrez IBM watsonx Orchestrate et comment "
-                          "automatiser vos workflows métier avec l'IA.",
+        "title":          "Les Gardiens du Mainframe IBM Z",
+        "description":    "Saison 1, Épisode 3 — Plongez dans le Royaume du Mainframe IBM Z et "
+                          "découvrez les gardiens de la puissance éprouvée au service du futur.",
         "season":         1,
-        "house":          "orchestrate",
-        "house_color":    "#0062ff",
-        "house_icon":     "🔄",
-        "house_motto":    "Orchestrer. Automatiser. Accélérer.",
-        "category":       "orchestrate",
-        "youtube_id":     "",               # ⏳ à renseigner
-        "published":      False,
+        "house":          "mainframe",
+        "house_color":    "#00a07a",
+        "house_icon":     "🏛️",
+        "house_motto":    "La puissance éprouvée. L'avenir assuré.",
+        "category":       "mainframe",
+        "youtube_id":     "o3CinZ80Q7I",   # ✅ disponible
+        "box_url":        "",               # ⏳ à renseigner — lien Box.com de téléchargement
+        "published":      True,
     },
     {
         "episode_number": 4,
