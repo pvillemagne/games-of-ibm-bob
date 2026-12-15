@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administration — Games of IBM Bob</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ── Écran de login ───────────────────────────────────────────── */
+        .admin-login {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--color-bg);
+        }
+        .login-box {
+            background: var(--color-surface-2);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem 2rem;
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+        }
+        .login-box .crown { font-size: 3rem; margin-bottom: 1rem; }
+        .login-box h1 { font-family: 'Cinzel', serif; font-size: 1.3rem; color: var(--color-gold); margin-bottom: .4rem; }
+        .login-box p  { font-size: .85rem; color: var(--color-text-dim); margin-bottom: 1.5rem; }
+        .login-box input {
+            width: 100%;
+            padding: .75rem 1rem;
+            background: var(--color-surface-3);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            color: var(--color-text);
+            font-size: .95rem;
+            margin-bottom: 1rem;
+            box-sizing: border-box;
+        }
+        .login-box input:focus { outline: none; border-color: var(--color-gold); }
+        .login-error { color: #e57373; font-size: .85rem; margin-bottom: .75rem; display: none; }
+
+        /* ── Dashboard ───────────────────────────────────────────────── */
+        .admin-wrap { display: none; }
+        .admin-header {
+            background: var(--color-surface-2);
+            border-bottom: 1px solid var(--color-border);
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+        .admin-header-title { font-family: 'Cinzel', serif; color: var(--color-gold); font-size: 1.1rem; }
+        .admin-header-actions { display: flex; gap: .75rem; align-items: center; }
+
+        .admin-main { max-width: 1400px; margin: 0 auto; padding: 2rem; }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: var(--color-surface-2);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            padding: 1.25rem;
+            text-align: center;
+        }
+        .stat-value { font-size: 2.2rem; font-weight: 700; color: var(--color-gold); line-height: 1; }
+        .stat-label { font-size: .78rem; color: var(--color-text-dim); margin-top: .3rem; text-transform: uppercase; letter-spacing: .05em; }
+
+        /* Toolbar */
+        .table-toolbar {
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        .table-toolbar input, .table-toolbar select {
+            background: var(--color-surface-2);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            color: var(--color-text);
+            padding: .5rem .85rem;
+            font-size: .88rem;
+        }
+        .table-toolbar input { flex: 1; min-width: 200px; }
+        .table-toolbar input:focus, .table-toolbar select:focus { outline: none; border-color: var(--color-gold); }
+        .count-label { font-size: .85rem; color: var(--color-text-dim); margin-left: auto; }
+
+        /* Tableau */
+        .table-wrap {
+            background: var(--color-surface-2);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+        .table-scroll { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+        thead { background: var(--color-surface-3); }
+        th {
+            padding: .75rem 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--color-text-dim);
+            font-size: .75rem;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            white-space: nowrap;
+            cursor: pointer;
+            user-select: none;
+        }
+        th:hover { color: var(--color-gold); }
+        th .sort-arrow { opacity: .4; margin-left: .3rem; }
+        th.sorted .sort-arrow { opacity: 1; color: var(--color-gold); }
+        td {
+            padding: .65rem 1rem;
+            border-top: 1px solid var(--color-border-subtle, #1e2130);
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+        tr:hover td { background: var(--color-surface-3); }
+        .td-name   { font-weight: 500; color: var(--color-text); }
+        .td-email  { color: var(--color-gold); font-size: .82rem; }
+        .td-company{ color: var(--color-text-dim); }
+        .td-video  { color: var(--color-text-dim); font-size: .82rem; max-width: 160px; overflow: hidden; text-overflow: ellipsis; }
+        .td-date   { color: var(--color-text-dim); font-size: .8rem; }
+        .badge-oui { background: #0d3321; color: #34d399; border-radius: 4px; padding: 2px 7px; font-size: .75rem; }
+        .badge-non { background: #2d1515; color: #e57373; border-radius: 4px; padding: 2px 7px; font-size: .75rem; }
+
+        /* Vide */
+        .table-empty { padding: 3rem; text-align: center; color: var(--color-text-dim); }
+        .table-empty .empty-icon { font-size: 2.5rem; margin-bottom: .5rem; }
+
+        /* Loading */
+        .admin-loading { padding: 3rem; text-align: center; color: var(--color-text-dim); }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .admin-main { padding: 1rem; }
+            .admin-header { padding: .75rem 1rem; }
+            td, th { padding: .5rem .6rem; }
+        }
+    </style>
+</head>
+<body style="background: var(--color-bg); min-height:100vh;">
+
+<!-- ══ ÉCRAN DE LOGIN ════════════════════════════════════════════════════════ -->
+<div class="admin-login" id="login-screen">
+    <div class="login-box">
+        <div class="crown">👑</div>
+        <h1>Administration</h1>
+        <p>Games of IBM Bob — Arrow ECS France</p>
+        <p class="login-error" id="login-error">Token invalide. Réessayez.</p>
+        <input type="password" id="token-input" placeholder="Token administrateur" autocomplete="current-password">
+        <button class="btn btn-primary" style="width:100%;" id="login-btn">Accéder au tableau de bord</button>
+    </div>
+</div>
+
+<!-- ══ DASHBOARD ═════════════════════════════════════════════════════════════ -->
+<div class="admin-wrap" id="admin-wrap">
+
+    <header class="admin-header">
+        <span class="admin-header-title">⚔️ Games of IBM Bob — Administration</span>
+        <div class="admin-header-actions">
+            <a href="/" class="btn btn-ghost btn-sm" style="font-size:.82rem;">← Site public</a>
+            <button class="btn btn-ghost btn-sm" id="btn-logout" style="font-size:.82rem;">Déconnexion</button>
+        </div>
+    </header>
+
+    <main class="admin-main">
+
+        <!-- Stats -->
+        <div class="stats-grid" id="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="stat-leads">—</div>
+                <div class="stat-label">Demandes d'accès</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="stat-episodes">—</div>
+                <div class="stat-label">Épisodes</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="stat-newsletter">—</div>
+                <div class="stat-label">Inscrits newsletter</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="stat-countries">—</div>
+                <div class="stat-label">Pays distincts</div>
+            </div>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="table-toolbar">
+            <input type="search" id="search-input" placeholder="🔍 Rechercher nom, email, société…">
+            <select id="filter-video">
+                <option value="">Tous les épisodes</option>
+            </select>
+            <select id="filter-newsletter">
+                <option value="">Toutes les inscriptions</option>
+                <option value="oui">Newsletter Oui</option>
+                <option value="non">Newsletter Non</option>
+            </select>
+            <a href="#" id="btn-export-csv" class="btn btn-ghost btn-sm" style="font-size:.82rem; white-space:nowrap;">⬇ Export CSV</a>
+            <span class="count-label" id="count-label"></span>
+        </div>
+
+        <!-- Tableau -->
+        <div class="table-wrap">
+            <div class="admin-loading" id="table-loading">
+                <div class="loading-spinner"></div>
+                <p style="margin-top:.5rem;">Chargement…</p>
+            </div>
+            <div class="table-scroll" id="table-container" style="display:none;">
+                <table id="leads-table">
+                    <thead>
+                        <tr>
+                            <th data-col="requested_at" class="sorted">Date <span class="sort-arrow">▼</span></th>
+                            <th data-col="last_name">Nom <span class="sort-arrow">↕</span></th>
+                            <th data-col="first_name">Prénom <span class="sort-arrow">↕</span></th>
+                            <th data-col="email">Email <span class="sort-arrow">↕</span></th>
+                            <th data-col="company">Société <span class="sort-arrow">↕</span></th>
+                            <th data-col="job_title">Fonction <span class="sort-arrow">↕</span></th>
+                            <th data-col="country">Pays <span class="sort-arrow">↕</span></th>
+                            <th data-col="video_title">Vidéo <span class="sort-arrow">↕</span></th>
+                            <th data-col="newsletter_consent">Newsletter <span class="sort-arrow">↕</span></th>
+                        </tr>
+                    </thead>
+                    <tbody id="leads-tbody"></tbody>
+                </table>
+                <div class="table-empty" id="table-empty" style="display:none;">
+                    <div class="empty-icon">📭</div>
+                    <p>Aucune demande ne correspond aux filtres.</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<script src="/static/js/api.js"></script>
+<script>
+/* ══════════════════════════════════════════════════════════════════════════
+   admin.js — Tableau de bord Games of IBM Bob
+   ══════════════════════════════════════════════════════════════════════════ */
+
+const TOKEN_KEY = 'gibb_admin_token';
+let adminToken  = sessionStorage.getItem(TOKEN_KEY) || '';
+let allRows     = [];   // données brutes
+let sortCol     = 'requested_at';
+let sortAsc     = false;
+
+/* ── Login ────────────────────────────────────────────────────────────────── */
+document.getElementById('login-btn').addEventListener('click', attemptLogin);
+document.getElementById('token-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') attemptLogin();
+});
+document.getElementById('btn-logout').addEventListener('click', () => {
+    sessionStorage.removeItem(TOKEN_KEY);
+    adminToken = '';
+    document.getElementById('admin-wrap').style.display  = 'none';
+    document.getElementById('login-screen').style.display = 'flex';
+    document.getElementById('token-input').value = '';
+});
+
+async function attemptLogin() {
+    const token = document.getElementById('token-input').value.trim();
+    if (!token) return;
+    // Vérifier le token via /api/admin/status
+    const ok = await checkToken(token);
+    if (ok) {
+        adminToken = token;
+        sessionStorage.setItem(TOKEN_KEY, token);
+        showDashboard();
+    } else {
+        document.getElementById('login-error').style.display = 'block';
+    }
+}
+
+async function checkToken(token) {
+    try {
+        const res = await fetch('/api/admin/status', { headers: { 'x-admin-token': token } });
+        return res.ok;
+    } catch { return false; }
+}
+
+/* ── Démarrage ────────────────────────────────────────────────────────────── */
+if (adminToken) {
+    checkToken(adminToken).then(ok => {
+        if (ok) showDashboard();
+        else { adminToken = ''; sessionStorage.removeItem(TOKEN_KEY); }
+    });
+}
+
+async function showDashboard() {
+    document.getElementById('login-screen').style.display  = 'none';
+    document.getElementById('admin-wrap').style.display    = 'block';
+    await Promise.all([loadStats(), loadRequests()]);
+}
+
+/* ── Stats ────────────────────────────────────────────────────────────────── */
+async function loadStats() {
+    try {
+        const res = await fetch('/api/admin/status', { headers: { 'x-admin-token': adminToken } });
+        const d   = await res.json();
+        document.getElementById('stat-episodes').textContent = d.episodes ?? '—';
+        // Les stats détaillées viennent des rows
+    } catch {}
+}
+
+function updateStats(rows) {
+    document.getElementById('stat-leads').textContent =
+        rows.length.toLocaleString('fr-FR');
+    document.getElementById('stat-newsletter').textContent =
+        rows.filter(r => r.newsletter_consent).length.toLocaleString('fr-FR');
+    const countries = new Set(rows.map(r => r.country).filter(Boolean));
+    document.getElementById('stat-countries').textContent = countries.size;
+}
+
+/* ── Chargement des demandes ──────────────────────────────────────────────── */
+async function loadRequests() {
+    document.getElementById('table-loading').style.display   = 'block';
+    document.getElementById('table-container').style.display = 'none';
+    try {
+        const res = await fetch('/api/admin/requests?limit=1000', {
+            headers: { 'x-admin-token': adminToken }
+        });
+        allRows = await res.json();
+        populateVideoFilter(allRows);
+        updateStats(allRows);
+        renderTable(filterRows());
+    } catch (e) {
+        document.getElementById('table-loading').innerHTML =
+            '<p style="color:#e57373;">Erreur de chargement. Vérifiez le token.</p>';
+    } finally {
+        document.getElementById('table-loading').style.display   = 'none';
+        document.getElementById('table-container').style.display = 'block';
+    }
+}
+
+function populateVideoFilter(rows) {
+    const sel    = document.getElementById('filter-video');
+    const videos = [...new Map(rows.map(r => [r.video_id, r.video_title || `Vidéo #${r.video_id}`])).entries()];
+    videos.sort((a, b) => a[0] - b[0]);
+    videos.forEach(([id, title]) => {
+        const opt = document.createElement('option');
+        opt.value = id;
+        opt.textContent = `Ép. ${id} — ${title}`;
+        sel.appendChild(opt);
+    });
+}
+
+/* ── Filtrage ─────────────────────────────────────────────────────────────── */
+document.getElementById('search-input').addEventListener('input', () => renderTable(filterRows()));
+document.getElementById('filter-video').addEventListener('change', () => renderTable(filterRows()));
+document.getElementById('filter-newsletter').addEventListener('change', () => renderTable(filterRows()));
+
+function filterRows() {
+    const q        = document.getElementById('search-input').value.toLowerCase();
+    const vidId    = document.getElementById('filter-video').value;
+    const newslt   = document.getElementById('filter-newsletter').value;
+
+    return allRows.filter(r => {
+        if (vidId && String(r.video_id) !== vidId) return false;
+        if (newslt === 'oui' && !r.newsletter_consent) return false;
+        if (newslt === 'non' &&  r.newsletter_consent) return false;
+        if (q) {
+            const hay = [r.first_name, r.last_name, r.email, r.company, r.job_title, r.country]
+                .join(' ').toLowerCase();
+            if (!hay.includes(q)) return false;
+        }
+        return true;
+    });
+}
+
+/* ── Tri ──────────────────────────────────────────────────────────────────── */
+document.querySelectorAll('th[data-col]').forEach(th => {
+    th.addEventListener('click', () => {
+        const col = th.dataset.col;
+        if (sortCol === col) sortAsc = !sortAsc;
+        else { sortCol = col; sortAsc = false; }
+        document.querySelectorAll('th[data-col]').forEach(h => {
+            h.classList.remove('sorted');
+            h.querySelector('.sort-arrow').textContent = '↕';
+        });
+        th.classList.add('sorted');
+        th.querySelector('.sort-arrow').textContent = sortAsc ? '▲' : '▼';
+        renderTable(filterRows());
+    });
+});
+
+function sortRows(rows) {
+    return [...rows].sort((a, b) => {
+        let va = a[sortCol] ?? '';
+        let vb = b[sortCol] ?? '';
+        if (typeof va === 'boolean') va = va ? 1 : 0;
+        if (typeof vb === 'boolean') vb = vb ? 1 : 0;
+        if (va < vb) return sortAsc ? -1 : 1;
+        if (va > vb) return sortAsc ?  1 : -1;
+        return 0;
+    });
+}
+
+/* ── Rendu du tableau ─────────────────────────────────────────────────────── */
+function renderTable(rows) {
+    const sorted = sortRows(rows);
+    const tbody  = document.getElementById('leads-tbody');
+    const empty  = document.getElementById('table-empty');
+    document.getElementById('count-label').textContent =
+        `${sorted.length.toLocaleString('fr-FR')} résultat${sorted.length !== 1 ? 's' : ''}`;
+
+    if (sorted.length === 0) {
+        tbody.innerHTML = '';
+        empty.style.display = 'block';
+        return;
+    }
+    empty.style.display = 'none';
+
+    tbody.innerHTML = sorted.map(r => {
+        const date = r.requested_at
+            ? new Date(r.requested_at).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' })
+            : '—';
+        return `<tr>
+            <td class="td-date">${date}</td>
+            <td class="td-name">${esc(r.last_name)}</td>
+            <td>${esc(r.first_name)}</td>
+            <td class="td-email"><a href="mailto:${esc(r.email)}" style="color:inherit;">${esc(r.email)}</a></td>
+            <td class="td-company">${esc(r.company)}</td>
+            <td class="td-company">${esc(r.job_title || '—')}</td>
+            <td class="td-company">${esc(r.country || '—')}</td>
+            <td class="td-video" title="${esc(r.video_title || '')}">${esc(r.video_title || `Vidéo #${r.video_id}`)}</td>
+            <td>${r.newsletter_consent
+                ? '<span class="badge-oui">Oui</span>'
+                : '<span class="badge-non">Non</span>'}</td>
+        </tr>`;
+    }).join('');
+}
+
+function esc(s) {
+    if (!s) return '';
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* ── Export CSV ───────────────────────────────────────────────────────────── */
+document.getElementById('btn-export-csv').addEventListener('click', e => {
+    e.preventDefault();
+    window.location.href = `/api/admin/requests/export.csv?token=${encodeURIComponent(adminToken)}`;
+});
+
+// Le lien CSV utilise le header x-admin-token — on passe plutôt par un fetch blob
+document.getElementById('btn-export-csv').addEventListener('click', async e => {
+    e.preventDefault();
+    try {
+        const res = await fetch('/api/admin/requests/export.csv', {
+            headers: { 'x-admin-token': adminToken }
+        });
+        if (!res.ok) { alert('Erreur export CSV'); return; }
+        const blob = await res.blob();
+        const url  = URL.createObjectURL(blob);
+        const a    = document.createElement('a');
+        a.href     = url;
+        a.download = `leads-games-ibm-bob-${new Date().toISOString().slice(0,10)}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+    } catch { alert('Erreur lors de l\'export CSV.'); }
+});
+</script>
+</body>
+</html>

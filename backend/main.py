@@ -69,6 +69,11 @@ async def video_player(request: Request, video_id: int):
     return templates.TemplateResponse(request, "player.html", {"video_id": video_id})
 
 
+@app.get("/admin", response_class=HTMLResponse)
+async def admin_dashboard(request: Request):
+    return templates.TemplateResponse(request, "admin.html")
+
+
 # ─── Démarrage ────────────────────────────────────────────────────────────────
 @app.on_event("startup")
 async def startup_event():
