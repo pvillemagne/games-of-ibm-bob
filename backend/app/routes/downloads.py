@@ -20,6 +20,15 @@ def _youtube_watch_url(youtube_id: str) -> str:
     return f"https://www.youtube.com/watch?v={youtube_id}"
 
 
+def _resolve_download_url(video) -> str:
+    """Retourne box_url en priorité, sinon YouTube, sinon None."""
+    if video.box_url:
+        return video.box_url
+    if video.youtube_id:
+        return _youtube_watch_url(video.youtube_id)
+    return None
+
+
 @router.post("/request", response_model=DownloadTokenResponse)
 async def request_download(
     payload: DownloadRequestCreate,
@@ -28,16 +37,16 @@ async def request_download(
     db: Session = Depends(get_db)
 ):
     """
-    Enregistre les informations du demandeur (RGPD) et retourne l'URL YouTube
-    de la vidéo. Le "téléchargement" est en réalité un accès direct à YouTube.
+    Enregistre les informations du demandeur (RGPD) et retourne le lien
+    de téléchargement Box.com (ou YouTube en fallback).
     """
     video = db.query(Video).filter(
         Video.id == payload.video_id, Video.published == True
     ).first()
     if not video:
         raise HTTPException(status_code=404, detail="Vidéo introuvable")
-    if not video.youtube_id:
-        raise HTTPException(status_code=404, detail="Aucune URL YouTube associée à cet épisode")
+    if not _resolve_download_url(video):
+        raise HTTPException(status_code=404, detail="Aucun lien de téléchargement associé à cet épisode")
     if not payload.gdpr_consent:
         raise HTTPException(status_code=400, detail="Le consentement RGPD est obligatoire")
 
@@ -76,12 +85,12 @@ async def request_download(
         video_title=video.title,
     )
 
-    youtube_url = _youtube_watch_url(video.youtube_id)
+    download_url = _resolve_download_url(video)
     return DownloadTokenResponse(
         token=token_hash,
         video_title=video.title,
         expires_at=expires_at,
-        download_url=youtube_url,
+        download_url=download_url,
         youtube_id=video.youtube_id,
     )
 
@@ -101,7 +110,8 @@ async def watch_redirect(token: str, db: Session = Depends(get_db)):
         raise HTTPException(status_code=410, detail="Lien expiré")
 
     video = db.query(Video).filter(Video.id == dl_request.video_id).first()
-    if not video or not video.youtube_id:
+    url   = _resolve_download_url(video) if video else None
+    if not url:
         raise HTTPException(status_code=404, detail="Vidéo introuvable")
 
-    return RedirectResponse(url=_youtube_watch_url(video.youtube_id), status_code=302)
+    return RedirectResponse(url=url, status_code=302)

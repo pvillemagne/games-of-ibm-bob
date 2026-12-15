@@ -47,6 +47,8 @@ class Video(Base):
     # ── YouTube ──────────────────────────────────────────────────────────────
     youtube_id = Column(String(20))                         # ID de la vidéo YouTube (ex: dQw4w9WgXcQ)
     youtube_url = Column(String(200))                       # URL complète (calculée)
+    # ── Box.com ───────────────────────────────────────────────────────────────
+    box_url = Column(String(500))                           # Lien Box.com de téléchargement direct
 
 
 class DownloadRequest(Base):

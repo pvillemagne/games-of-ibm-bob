@@ -43,6 +43,7 @@ EPISODES = [
         "house_motto":    "Votre copilote IA pour tout construire",
         "category":       "ibm bob",
         "youtube_id":     "SAh1reAMLYI",   # ✅ disponible
+        "box_url":        "",               # ⏳ à renseigner — lien Box.com de téléchargement
         "published":      True,
     },
     {
@@ -57,6 +58,7 @@ EPISODES = [
         "house_motto":    "La puissance éprouvée. L'avenir assuré.",
         "category":       "ibm i",
         "youtube_id":     "5_iVVIe1Udc",   # ✅ disponible
+        "box_url":        "",               # ⏳ à renseigner — lien Box.com de téléchargement
         "published":      True,
     },
     {

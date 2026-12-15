@@ -299,17 +299,16 @@ function showDownloadSuccess(result) {
     const successStep = document.getElementById('modal-step-success');
     successStep.style.display = '';
 
-    // Configurer le bouton → ouvre YouTube dans un nouvel onglet
+    // Configurer le bouton → ouvre le lien Box (ou YouTube en fallback)
     const dlBtn = document.getElementById('direct-download-btn');
     if (dlBtn && result.download_url) {
         dlBtn.href   = result.download_url;
         dlBtn.target = '_blank';
         dlBtn.rel    = 'noopener noreferrer';
-        dlBtn.removeAttribute('download');
-        dlBtn.textContent = '▶ Regarder sur YouTube';
+        dlBtn.textContent = '⬇ Télécharger la vidéo';
     }
 
-    // Ouvrir automatiquement YouTube après 1,5s
+    // Ouvrir automatiquement le lien après 1,5s
     setTimeout(() => {
         if (result.download_url) {
             window.open(result.download_url, '_blank', 'noopener,noreferrer');

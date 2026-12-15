@@ -18,6 +18,7 @@ class VideoBase(BaseModel):
     published: bool = True
     youtube_id: Optional[str] = None      # ex: "dQw4w9WgXcQ"
     youtube_url: Optional[str] = None
+    box_url: Optional[str] = None         # lien Box.com de téléchargement
 
 
 class VideoCreate(VideoBase):
