@@ -93,7 +93,7 @@ EPISODES = [
         "house_icon":     "🔮",
         "house_motto":    "Moderniser. Transformer. Gouverner.",
         "category":       "spinoff",
-        "tags":           "spinoff,transition numérique,DG,DSI,modernisation,IA,stratégie",
+        "tags":           "spinoff,spinoff_number=1,transition numérique,DG,DSI,modernisation,IA,stratégie",
         "youtube_id":     "IITWDZJbQ6A",   # ✅ disponible
         "box_url":        "https://app.box.com/s/1znhm73hnbi9eisojj2znnwmclmy7sgp",
         "published":      True,

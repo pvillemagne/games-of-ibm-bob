@@ -177,6 +177,10 @@ const Api = {
     },
 
     spinoffLabel(video) {
-        return `Spin-off ${video.episode_number}`;
+        // Cherche spinoff_number dans les tags (ex: "spinoff_number=1")
+        const tags = video.tags || '';
+        const match = tags.match(/spinoff_number=(\d+)/);
+        const num = match ? match[1] : video.episode_number;
+        return `Spin-off ${num}`;
     },
 };

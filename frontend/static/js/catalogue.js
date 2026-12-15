@@ -121,7 +121,7 @@ function buildCatalogueCard(video) {
 
     const isSpinoff = Api.isSpinoff(video);
     const epBadge = video.episode_number
-        ? `<span class="ep-badge${isSpinoff ? ' ep-badge--spinoff' : ''}">${isSpinoff ? `SPIN-OFF ${video.episode_number}` : `ÉP. ${video.episode_number}`}</span>`
+        ? `<span class="ep-badge${isSpinoff ? ' ep-badge--spinoff' : ''}">${isSpinoff ? Api.spinoffLabel(video).toUpperCase() : `ÉP. ${video.episode_number}`}</span>`
         : '';
 
     card.innerHTML = `
