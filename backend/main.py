@@ -7,8 +7,21 @@ from fastapi.requests import Request
 from fastapi.middleware.cors import CORSMiddleware
 from pathlib import Path
 
+from starlette.middleware.base import BaseHTTPMiddleware
+from starlette.requests import Request as StarletteRequest
+
 from app.models.database import create_tables
 from app.routes import videos, downloads, admin
+
+
+class NoCacheStaticMiddleware(BaseHTTPMiddleware):
+    """Force no-cache sur les fichiers statiques pour éviter le cache CDN Render."""
+    async def dispatch(self, request: StarletteRequest, call_next):
+        response = await call_next(request)
+        if request.url.path.startswith("/static/"):
+            response.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
+            response.headers["Pragma"] = "no-cache"
+        return response
 
 # ─── Initialisation ───────────────────────────────────────────────────────────
 app = FastAPI(
@@ -16,6 +29,9 @@ app = FastAPI(
     description="Plateforme de replays et vidéos Arrow ECS France — IBM Distributor",
     version="1.0.0",
 )
+
+# ─── Middleware no-cache statiques ────────────────────────────────────────────
+app.add_middleware(NoCacheStaticMiddleware)
 
 # ─── CORS ─────────────────────────────────────────────────────────────────────
 app.add_middleware(
