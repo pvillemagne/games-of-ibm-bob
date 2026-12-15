@@ -84,3 +84,38 @@ def get_db():
 
 def create_tables():
     Base.metadata.create_all(bind=engine)
+    _run_migrations()
+
+
+def _run_migrations():
+    """Applique les migrations de colonnes manquantes (ALTER TABLE ADD COLUMN IF NOT EXISTS)."""
+    migrations = [
+        # Format : (table, colonne, définition SQL)
+        ("videos", "box_url",    "VARCHAR(500)"),
+        ("videos", "youtube_id", "VARCHAR(20)"),
+        ("videos", "youtube_url","VARCHAR(200)"),
+    ]
+    with engine.connect() as conn:
+        for table, column, col_def in migrations:
+            try:
+                if DATABASE_URL.startswith("sqlite"):
+                    # SQLite ne supporte pas IF NOT EXISTS sur ADD COLUMN
+                    result = conn.execute(
+                        __import__("sqlalchemy").text(f"PRAGMA table_info({table})")
+                    )
+                    existing = [row[1] for row in result]
+                    if column not in existing:
+                        conn.execute(__import__("sqlalchemy").text(
+                            f"ALTER TABLE {table} ADD COLUMN {column} {col_def}"
+                        ))
+                        conn.commit()
+                        print(f"✅ Migration: ajout colonne {table}.{column}")
+                else:
+                    # PostgreSQL supporte ADD COLUMN IF NOT EXISTS
+                    conn.execute(__import__("sqlalchemy").text(
+                        f"ALTER TABLE {table} ADD COLUMN IF NOT EXISTS {column} {col_def}"
+                    ))
+                    conn.commit()
+                    print(f"✅ Migration: colonne {table}.{column} vérifiée")
+            except Exception as e:
+                print(f"⚠️  Migration {table}.{column}: {e}")
