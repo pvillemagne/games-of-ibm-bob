@@ -76,6 +76,29 @@ EPISODES = [
         "box_url":        "https://app.box.com/s/ymfi49rq9c82lc8ydqb5y5ga3bz5axpq",
         "published":      True,
     },
+    # ── SPIN-OFFS ─────────────────────────────────────────────────────────────
+    {
+        "episode_number": 1,
+        "season":         0,              # 0 = spin-off
+        "title":          "Le Chancelier François, la modernisation du Trône !",
+        "description":    "⚔️ Découvrez comment IBM Bob devient un véritable copilote stratégique "
+                          "pour les Directions Générales, DSI et Métiers, en accélérant l'analyse, "
+                          "la prise de décision et la transformation numérique grâce à l'IA. "
+                          "🚀 Avec François Guérin (H-Urban) et Patrice Villemagne (Arrow ECS France), "
+                          "explorez comment IBM Bob permet d'identifier les opportunités de modernisation, "
+                          "d'anticiper les impacts et d'améliorer la gouvernance à travers des cas d'usage "
+                          "et des démonstrations concrètes !",
+        "house":          "ibm bob",
+        "house_color":    "#c9a84c",
+        "house_icon":     "👑",
+        "house_motto":    "Votre copilote IA pour tout construire",
+        "category":       "spinoff",
+        "tags":           "spinoff,ibm bob,DG,DSI,modernisation,IA,stratégie",
+        "youtube_id":     "IITWDZJbQ6A",   # ✅ disponible
+        "box_url":        "",               # ⏳ à renseigner
+        "published":      True,
+    },
+    # ── SAISON 1 (suite) ──────────────────────────────────────────────────────
     {
         "episode_number": 4,
         "title":          "La Forteresse Mainframe",

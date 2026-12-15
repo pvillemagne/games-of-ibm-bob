@@ -111,8 +111,9 @@ function buildCatalogueCard(video) {
                <span class="placeholder-icon">${houseIcon}</span>
            </div>`;
 
+    const isSpinoff = Api.isSpinoff(video);
     const epBadge = video.episode_number
-        ? `<span class="ep-badge">ÉP. ${video.episode_number}</span>`
+        ? `<span class="ep-badge${isSpinoff ? ' ep-badge--spinoff' : ''}">${isSpinoff ? `SPIN-OFF ${video.episode_number}` : `ÉP. ${video.episode_number}`}</span>`
         : '';
 
     card.innerHTML = `

@@ -167,6 +167,15 @@ const Api = {
     },
 
     categoryBadgeClass(category) {
+        if ((category || '').toLowerCase() === 'spinoff') return 'badge--spinoff';
         return this.houseBadgeClass(category);
+    },
+
+    isSpinoff(video) {
+        return video.season === 0 || (video.category || '').toLowerCase() === 'spinoff';
+    },
+
+    spinoffLabel(video) {
+        return `Spin-off ${video.episode_number}`;
     },
 };
