@@ -6,9 +6,9 @@
 const API_BASE = '';  // même origine
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   RÉFÉRENTIEL DES MAISONS — Saison 1
-   12 slots : chaque épisode révèle une maison.
-   Les maisons non encore révélées restent "scellées" (sealed).
+   RÉFÉRENTIEL DES ROYAUMES — Saison 1
+   12 slots : chaque épisode révèle un royaume.
+   Les royaumes non encore révélés restent "scellés" (sealed).
    ═══════════════════════════════════════════════════════════════════════════ */
 const HOUSES_SEASON_1 = [
     // Les 5 royaumes visibles sur l'image principale
@@ -78,8 +78,8 @@ const Api = {
     },
 
     /**
-     * Retourne les maisons révélées à partir de la liste des vidéos.
-     * Une maison est "révélée" si au moins une vidéo publiée a ce champ house.
+     * Retourne les royaumes révélés à partir de la liste des vidéos.
+     * Un royaume est "révélé" si au moins une vidéo publiée a ce champ house.
      */
     getRevealedHouses(videos) {
         const revealedKeys = new Set(
@@ -151,7 +151,8 @@ const Api = {
     },
 
     /**
-     * Classe CSS de badge selon la maison / catégorie.
+     * Classe CSS de badge selon le royaume / catégorie.
+     * Alias categoryBadgeClass pour compatibilité avec player.js.
      */
     houseBadgeClass(house) {
         const map = {
@@ -162,5 +163,9 @@ const Api = {
             'dev':        'badge--house-dev',
         };
         return map[(house || '').toLowerCase()] || 'badge--category';
+    },
+
+    categoryBadgeClass(category) {
+        return this.houseBadgeClass(category);
     },
 };
