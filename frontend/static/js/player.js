@@ -266,8 +266,6 @@ function validateForm(form) {
     if (!form.email.value.trim() || !isValidEmail(form.email.value))
         errors.push('Veuillez saisir une adresse e-mail valide.');
     if (!form.company.value.trim())    errors.push('Le nom de votre société est obligatoire.');
-    if (!form.gdpr_consent.checked)    errors.push('Le consentement RGPD est obligatoire pour continuer.');
-
     // Marquer les champs invalides
     ['first_name','last_name','email','company'].forEach(name => {
         const el = form[name];

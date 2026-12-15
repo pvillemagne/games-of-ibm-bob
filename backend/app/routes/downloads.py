@@ -47,8 +47,7 @@ async def request_download(
         raise HTTPException(status_code=404, detail="Vidéo introuvable")
     if not _resolve_download_url(video):
         raise HTTPException(status_code=404, detail="Aucun lien de téléchargement associé à cet épisode")
-    if not payload.gdpr_consent:
-        raise HTTPException(status_code=400, detail="Le consentement RGPD est obligatoire")
+    # Le consentement RGPD est enregistré mais non bloquant
 
     # Token unique (trace l'accès, non réutilisable comme lien)
     raw_token  = secrets.token_urlsafe(48)
