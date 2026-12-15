@@ -3,6 +3,20 @@
  * Affichage par épisode, filtrage par maison et recherche.
  */
 
+/**
+ * Clé de tri pour intercaler les spin-offs à leur bonne position.
+ * Saison 1 : épisode N → N * 10
+ * Spin-off (season=0) : position après l'épisode (episode_number * 10 - 5)
+ * Ex : Spin-off 1 après Ép.2 → sort_order=25, entre Ép.2(20) et Ép.3(30)
+ * Le spin-off porte sa position via episode_number (1=après Ép.2, 2=après Ép.4…)
+ */
+function sortKey(v) {
+    const ep = v.episode_number || 0;
+    if (Api.isSpinoff(v)) return ep * 10 + 5;   // après l'épisode de même numéro
+    if (v.season === 1)   return ep * 10;
+    return 9999;
+}
+
 let allVideos = [];
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -62,13 +76,7 @@ function filterVideos() {
             (v.house || '').toLowerCase().includes(search) ||
             (v.tags  || '').toLowerCase().includes(search);
         return matchHouse && matchSearch;
-    }).sort((a, b) => {
-        // Tri par épisode croissant, puis par date
-        if (a.episode_number && b.episode_number) return a.episode_number - b.episode_number;
-        if (a.episode_number) return -1;
-        if (b.episode_number) return 1;
-        return new Date(a.created_at) - new Date(b.created_at);
-    });
+    }).sort((a, b) => sortKey(a) - sortKey(b));
 }
 
 /* ─── Rendu ───────────────────────────────────────────────────────────────── */

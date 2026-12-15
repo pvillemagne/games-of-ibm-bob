@@ -154,11 +154,14 @@ function loadFeaturedVideos(videos) {
     const grid = document.getElementById('featured-grid');
     if (!grid) return;
 
-    // Trier par numéro d'épisode décroissant, puis par date
-    const sorted = [...videos].sort((a, b) => {
-        if (a.episode_number && b.episode_number) return b.episode_number - a.episode_number;
-        return new Date(b.created_at) - new Date(a.created_at);
-    });
+    // Trier par position narrative décroissante (derniers épisodes en premier)
+    function sortKey(v) {
+        const ep = v.episode_number || 0;
+        if (Api.isSpinoff(v)) return ep * 10 + 5;
+        if (v.season === 1)   return ep * 10;
+        return 9999;
+    }
+    const sorted = [...videos].sort((a, b) => sortKey(b) - sortKey(a));
     const featured = sorted.slice(0, 6);
 
     grid.innerHTML = '';

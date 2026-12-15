@@ -78,7 +78,7 @@ EPISODES = [
     },
     # ── SPIN-OFFS ─────────────────────────────────────────────────────────────
     {
-        "episode_number": 1,
+        "episode_number": 2,              # position après Ép.2 (sortKey = 2*10+5 = 25)
         "season":         0,              # 0 = spin-off
         "title":          "Le Chancelier François, la modernisation du Trône !",
         "description":    "⚔️ Découvrez comment IBM Bob devient un véritable copilote stratégique "
