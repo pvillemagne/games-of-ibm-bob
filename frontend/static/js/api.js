@@ -11,12 +11,13 @@ const API_BASE = '';  // même origine
    Les royaumes non encore révélés restent "scellés" (sealed).
    ═══════════════════════════════════════════════════════════════════════════ */
 const HOUSES_SEASON_1 = [
-    // Royaumes révélés (Épisodes 1→3)
-    { key: 'ibm bob',     label: 'Royaume IBM Bob',      icon: '👑', color: '#c9a84c', borderColor: '#e8d070', motto: 'Votre copilote IA pour tout construire' },
-    { key: 'ibm i',       label: 'Royaume IBM i',        icon: '🏛️', color: '#00a07a', borderColor: '#34d399', motto: 'La puissance éprouvée. L\'avenir assuré.' },
-    { key: 'mainframe',   label: 'Royaume Mainframe',    icon: '⚡', color: '#1a6b4a', borderColor: '#22c55e', motto: 'Les gardiens de la puissance éprouvée.' },
-    { key: 'maximo',      label: 'Royaume IBM Maximo',   icon: '🏰', color: '#b45309', borderColor: '#fbbf24', motto: 'Gardiens des actifs. Maîtres de la maintenance.' },
-    { key: 'cobol',       label: 'Royaume COBOL → Java', icon: '⚙️', color: '#1d4ed8', borderColor: '#60a5fa', motto: 'Moderniser le passé. Construire l\'avenir.' },
+    // Royaumes révélés (Épisodes 1→5 + Spin-offs)
+    { key: 'ibm bob',     label: 'Royaume IBM Bob',                icon: '👑', color: '#c9a84c', borderColor: '#e8d070', motto: 'Votre copilote IA pour tout construire' },
+    { key: 'ibm i',       label: 'Royaume IBM i',                  icon: '🏛️', color: '#00a07a', borderColor: '#34d399', motto: 'La puissance éprouvée. L\'avenir assuré.' },
+    { key: 'mainframe',   label: 'Royaume Mainframe',              icon: '⚡', color: '#1a6b4a', borderColor: '#22c55e', motto: 'Les gardiens de la puissance éprouvée.' },
+    { key: 'maximo',      label: 'Royaume IBM Maximo',             icon: '🏰', color: '#b45309', borderColor: '#fbbf24', motto: 'Gardiens des actifs. Maîtres de la maintenance.' },
+    { key: 'cobol',       label: 'Royaume Modernisation',            icon: '⚙️', color: '#1d4ed8', borderColor: '#60a5fa', motto: 'Moderniser le passé. Construire l\'avenir.' },
+    { key: 'transition',  label: 'Royaume Transformation Numérique', icon: '🔮', color: '#7c5cd8', borderColor: '#c4b5fd', motto: 'Moderniser. Transformer. Gouverner.' },
     // Royaumes encore scellés (révélés au fil des épisodes 6→12)
     { key: null, label: '???', icon: '🔒', color: '#1a1a2e', borderColor: '#2a2a4a', motto: 'Épisode 6 — Le royaume sera révélé…', sealed: true },
     { key: null, label: '???', icon: '🔒', color: '#1a1a2e', borderColor: '#2a2a4a', motto: 'Épisode 7 — Le royaume sera révélé…', sealed: true },

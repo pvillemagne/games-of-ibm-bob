@@ -91,7 +91,7 @@ EPISODES = [
         "house":          "transition",
         "house_color":    "#7c5cd8",
         "house_icon":     "🔮",
-        "house_motto":    "Moderniser. Transformer. Gouverner.",
+        "house_motto":    "Royaume Transformation Numérique",
         "category":       "spinoff",
         "tags":           "spinoff,spinoff_number=1,transition numérique,DG,DSI,modernisation,IA,stratégie",
         "youtube_id":     "IITWDZJbQ6A",   # ✅ disponible
