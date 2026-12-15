@@ -58,7 +58,7 @@ EPISODES = [
         "house_motto":    "La puissance éprouvée. L'avenir assuré.",
         "category":       "ibm i",
         "youtube_id":     "5_iVVIe1Udc",   # ✅ disponible
-        "box_url":        "",               # ⏳ à renseigner — lien Box.com de téléchargement
+        "box_url":        "https://app.box.com/s/t2coqmvyphfo82dn1kbey3g6gtbk7qn3",
         "published":      True,
     },
     {
