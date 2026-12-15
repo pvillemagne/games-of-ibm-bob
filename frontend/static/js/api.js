@@ -11,10 +11,10 @@ const API_BASE = '';  // même origine
    Les royaumes non encore révélés restent "scellés" (sealed).
    ═══════════════════════════════════════════════════════════════════════════ */
 const HOUSES_SEASON_1 = [
-    // Les 5 royaumes visibles sur l'image principale
+    // Les 6 royaumes visibles (révélés)
     { key: 'watsonx',     label: 'Royaume watsonx',     icon: '🤖', color: '#7c5cd8', borderColor: '#a78bfa', motto: 'La donnée intelligente, au service de vos idées' },
     { key: 'orchestrate', label: 'Royaume Orchestrate',  icon: '🔄', color: '#0062ff', borderColor: '#4589ff', motto: 'Orchestrer. Automatiser. Accélérer.' },
-    { key: 'mainframe',   label: 'Royaume Mainframe',    icon: '🏛️', color: '#00a07a', borderColor: '#34d399', motto: 'La puissance éprouvée. L\'avenir assuré.' },
+    { key: 'ibm i',       label: 'Royaume IBM i',        icon: '🏛️', color: '#00a07a', borderColor: '#34d399', motto: 'La puissance éprouvée. L\'avenir assuré.' },
     { key: 'ibm bob',     label: 'Royaume IBM Bob',      icon: '👑', color: '#c9a84c', borderColor: '#e8d070', motto: 'Votre copilote IA pour tout construire' },
     { key: 'dev',         label: 'Royaume Dev',          icon: '💻', color: '#e34c26', borderColor: '#f87171', motto: 'Générer. Expliquer. Optimiser. Déployer.' },
     // 7 royaumes encore scellés (révélés au fil des épisodes 6→12)
@@ -158,6 +158,7 @@ const Api = {
         const map = {
             'watsonx':    'badge--house-watsonx',
             'orchestrate':'badge--house-orchestrate',
+            'ibm i':      'badge--house-mainframe',
             'mainframe':  'badge--house-mainframe',
             'ibm bob':    'badge--house-ibmbob',
             'dev':        'badge--house-dev',
