@@ -1,0 +1,43 @@
+# Caddyfile — Reverse proxy + HTTPS automatique
+# Remplacer "votre-ip" par l'IP de votre serveur Hetzner
+# Une fois le domaine configuré, remplacer par : gamesofibmbob.fr
+
+:80 {
+    # Redirection automatique vers HTTPS si domaine configuré
+    # En mode IP uniquement, Caddy sert directement en HTTP
+
+    # Fichiers statiques servis directement par Caddy (plus performant)
+    handle /static/* {
+        root * /var/www
+        file_server
+        header Cache-Control "public, max-age=604800, immutable"
+    }
+
+    # Tout le reste → FastAPI
+    reverse_proxy api:8000 {
+        header_up X-Real-IP {remote_host}
+        header_up X-Forwarded-For {remote_host}
+        header_up X-Forwarded-Proto {scheme}
+        # Timeout long pour le streaming vidéo
+        transport http {
+            read_timeout  10m
+            write_timeout 10m
+        }
+    }
+}
+
+# ─── Avec domaine (décommenter quand le DNS est configuré) ───────────────────
+# gamesofibmbob.fr, www.gamesofibmbob.fr {
+#     handle /static/* {
+#         root * /var/www
+#         file_server
+#         header Cache-Control "public, max-age=604800, immutable"
+#     }
+#     reverse_proxy api:8000 {
+#         header_up X-Real-IP {remote_host}
+#         transport http {
+#             read_timeout  10m
+#             write_timeout 10m
+#         }
+#     }
+# }

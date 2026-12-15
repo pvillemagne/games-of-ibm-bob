@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Games of IBM Bob — Saison 1 — Arrow ECS France</title>
+    <meta name="description" content="12 épisodes. 12 maisons révélées. Les grandes batailles technologiques d'IBM par Arrow ECS France, Distributeur IBM.">
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     HEADER
+═══════════════════════════════════════════════════════════════════════════ -->
+<header class="site-header">
+    <div class="header-inner">
+        <div class="logos-bar">
+            <div class="logo-slot">
+                <img src="/static/images/logo-arrow-ecs.png" alt="Arrow ECS France" class="logo-img">
+            </div>
+            <div class="logo-divider"></div>
+            <div class="logo-slot">
+                <img src="/static/images/logo-ibm-distributor.png" alt="IBM Partner Plus Distributor" class="logo-img logo-img--ibm">
+            </div>
+        </div>
+        <nav class="main-nav">
+            <a href="/" class="nav-link active">Accueil</a>
+            <a href="/catalogue" class="nav-link">Épisodes</a>
+            <a href="#houses" class="nav-link">Les Maisons</a>
+            <a href="#about" class="nav-link">À propos</a>
+        </nav>
+    </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     HERO — IMAGE PRINCIPALE "GAMES OF IBM BOB"
+═══════════════════════════════════════════════════════════════════════════ -->
+<section class="hero" id="hero">
+    <!-- Image hero principale (à déposer dans /static/images/hero-main.jpg) -->
+    <div class="hero-bg">
+        <img src="/static/images/hero-main.jpg"
+             alt="Games of IBM Bob — Dans le royaume du développement et de la productivité"
+             class="hero-bg-img"
+             onerror="this.style.display='none'">
+        <div class="hero-bg-overlay"></div>
+        <div class="particles-container" id="particles"></div>
+    </div>
+
+    <div class="hero-content">
+        <!-- Badge saison -->
+        <div class="hero-season-badge">
+            <span class="season-flame">🔥</span>
+            <span>SAISON 1 &nbsp;·&nbsp; 12 ÉPISODES</span>
+            <span class="season-flame">🔥</span>
+        </div>
+
+        <h1 class="hero-title">
+            <span class="hero-title-games">GAMES</span>
+            <span class="hero-title-of">of</span>
+            <span class="hero-title-ibmbob">IBM BOB</span>
+        </h1>
+
+        <p class="hero-tagline">Dans le royaume du développement et de la productivité</p>
+
+        <p class="hero-subtitle">
+            Chaque épisode révèle une nouvelle Maison.<br>
+            12 batailles. 12 technologies. Une seule couronne.
+        </p>
+
+        <div class="hero-actions">
+            <a href="/catalogue" class="btn btn-primary btn-large">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="5,3 19,12 5,21"/>
+                </svg>
+                Voir les épisodes
+            </a>
+            <a href="#houses" class="btn btn-ghost btn-large">Les Maisons →</a>
+        </div>
+    </div>
+
+    <div class="hero-scroll-hint">
+        <span>Découvrir</span>
+        <div class="scroll-arrow"></div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     STATS BAR
+═══════════════════════════════════════════════════════════════════════════ -->
+<section class="stats-bar">
+    <div class="stats-inner">
+        <div class="stat-item">
+            <span class="stat-number">12</span>
+            <span class="stat-label">Épisodes — Saison 1</span>
+        </div>
+        <div class="stat-sep"></div>
+        <div class="stat-item">
+            <span class="stat-number" id="stat-views">—</span>
+            <span class="stat-label">Vues cumulées</span>
+        </div>
+        <div class="stat-sep"></div>
+        <div class="stat-item">
+            <span class="stat-number" id="stat-downloads">—</span>
+            <span class="stat-label">Téléchargements</span>
+        </div>
+        <div class="stat-sep"></div>
+        <div class="stat-item">
+            <span class="stat-number">100%</span>
+            <span class="stat-label">Gratuit pour les partenaires</span>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     LES MAISONS — section narrative centrale
+     Chaque épisode révèle une nouvelle maison. Les maisons non encore
+     révélées sont affichées "scellées" avec une animation de mystère.
+═══════════════════════════════════════════════════════════════════════════ -->
+<section class="section houses-section" id="houses">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">
+                <span class="section-title-deco">⚔</span>
+                Les Maisons de la Saison 1
+                <span class="section-title-deco">⚔</span>
+            </h2>
+            <p class="section-subtitle">
+                Chaque épisode lève le voile sur une nouvelle Maison.<br>
+                <span id="houses-revealed-count" class="houses-counter">Chargement…</span>
+            </p>
+        </div>
+
+        <!-- Grille des 12 maisons — alimentée par JS -->
+        <div class="houses-grid" id="houses-grid">
+            <div class="loading-state">
+                <div class="loading-spinner"></div>
+                <p>Convocation des maisons…</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     DERNIERS ÉPISODES
+═══════════════════════════════════════════════════════════════════════════ -->
+<section class="section featured-section">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">
+                <span class="section-title-deco">🐉</span>
+                Derniers Épisodes
+            </h2>
+            <p class="section-subtitle">Les batailles les plus récentes de l'arène IBM</p>
+        </div>
+        <div class="video-grid" id="featured-grid">
+            <div class="loading-state">
+                <div class="loading-spinner"></div>
+                <p>Chargement des replays…</p>
+            </div>
+        </div>
+        <div class="section-cta">
+            <a href="/catalogue" class="btn btn-secondary">Voir tous les épisodes →</a>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     ABOUT — LA SAGA IBM BOB
+═══════════════════════════════════════════════════════════════════════════ -->
+<section class="section about-section" id="about">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-text">
+                <h2 class="section-title text-left">La Saga IBM Bob</h2>
+                <p class="about-lead">
+                    <strong>Arrow ECS France</strong>, Distributeur IBM agréé Partner Plus, vous ouvre
+                    les portes du royaume. Chaque épisode est une bataille de savoir,
+                    une démonstration de puissance d'une Maison IBM.
+                </p>
+                <p>
+                    IBM Bob trône au centre de l'arène. Autour de lui, les grandes Maisons
+                    se révèlent épisode après épisode : watsonx, Orchestrate, Mainframe,
+                    Dev, et bien d'autres encore… Qui siègera sur le Trône de Fer du cloud ?
+                </p>
+                <div class="about-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">🎬</div>
+                        <div>
+                            <strong>Visionnage illimité</strong>
+                            <p>Regardez tous les épisodes en streaming sans inscription</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">⬇️</div>
+                        <div>
+                            <strong>Téléchargement libre</strong>
+                            <p>Téléchargez en qualité originale — formulaire rapide requis</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🛡️</div>
+                        <div>
+                            <strong>100% gratuit</strong>
+                            <p>Aucun abonnement, aucune carte bancaire</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-visual">
+                <div class="about-crest">
+                    <svg viewBox="0 0 200 240" class="crest-svg">
+                        <path d="M100,10 L190,50 L190,150 Q190,210 100,235 Q10,210 10,150 L10,50 Z"
+                              fill="none" stroke="#c9a84c" stroke-width="2"/>
+                        <path d="M100,30 L175,65 L175,148 Q175,198 100,218 Q25,198 25,148 L25,65 Z"
+                              fill="#0a0a0f" stroke="#c9a84c" stroke-width="1" opacity="0.8"/>
+                        <text x="100" y="105" text-anchor="middle" fill="#c9a84c"
+                              font-family="Cinzel, serif" font-size="13" font-weight="900">IBM</text>
+                        <text x="100" y="128" text-anchor="middle" fill="#c9a84c"
+                              font-family="Cinzel, serif" font-size="10">PARTNER PLUS</text>
+                        <text x="100" y="148" text-anchor="middle" fill="#c9a84c"
+                              font-family="Cinzel, serif" font-size="10">DISTRIBUTOR</text>
+                        <line x1="40" y1="80" x2="160" y2="80" stroke="#c9a84c" stroke-width="0.8" opacity="0.5"/>
+                        <line x1="40" y1="168" x2="160" y2="168" stroke="#c9a84c" stroke-width="0.8" opacity="0.5"/>
+                        <!-- Dragon silhouette décorative -->
+                        <path d="M60,55 Q80,45 100,55 Q120,45 140,55 Q130,65 120,60 Q110,70 100,65 Q90,70 80,60 Q70,65 60,55Z"
+                              fill="#c9a84c" opacity="0.2"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <span class="footer-title">Games of IBM Bob</span>
+            <span class="footer-tagline">Saison 1 — Arrow ECS France × IBM Partner Plus Distributor</span>
+        </div>
+        <div class="footer-links">
+            <a href="/catalogue">Épisodes</a>
+            <a href="#houses">Les Maisons</a>
+            <a href="#about">À propos</a>
+            <a href="mailto:contact@arrow.com">Contact</a>
+        </div>
+        <div class="footer-legal">
+            <p>© 2025 Arrow ECS France. Tous droits réservés.</p>
+            <p>Site réservé aux partenaires et revendeurs agréés IBM.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="/static/js/api.js"></script>
+<script src="/static/js/home.js"></script>
+</body>
+</html>

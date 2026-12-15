@@ -1,0 +1,40 @@
+# Secrets & config
+backend/.env
+backend/.env.prod
+*.env
+
+# Base de données locale
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Vidéos & uploads
+uploads/
+!uploads/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+venv/
+.venv/
+
+# macOS
+.DS_Store
+
+# Editeurs
+.idea/
+*.swp
+
+# Logs
+*.log
+
+# SSL
+nginx/certs/
+*.pem
+*.key
+*.crt

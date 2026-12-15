@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogue — Games of IBM Bob</title>
+    <meta name="description" content="Tous les replays et vidéos IBM disponibles en streaming et téléchargement.">
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="page-catalogue">
+
+<!-- HEADER -->
+<header class="site-header site-header--compact">
+    <div class="header-inner">
+        <div class="logos-bar">
+            <div class="logo-slot">
+                <img src="/static/images/logo-arrow-ecs.png" alt="Arrow ECS France" class="logo-img"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                <div class="logo-placeholder" style="display:none;"><span class="logo-placeholder-text">ARROW ECS FRANCE</span></div>
+            </div>
+            <div class="logo-divider"></div>
+            <div class="logo-slot">
+                <img src="/static/images/logo-ibm-distributor.png" alt="IBM Distributor" class="logo-img"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                <div class="logo-placeholder" style="display:none;"><span class="logo-placeholder-text">IBM DISTRIBUTOR</span></div>
+            </div>
+        </div>
+        <nav class="main-nav">
+            <a href="/" class="nav-link">Accueil</a>
+            <a href="/catalogue" class="nav-link active">Catalogue</a>
+            <a href="/#about" class="nav-link">À propos</a>
+        </nav>
+    </div>
+</header>
+
+<!-- PAGE HERO COMPACT -->
+<section class="page-hero">
+    <div class="page-hero-content">
+        <h1 class="page-title">
+            <span class="page-title-deco">⚔</span>
+            L'Arène des Replays
+        </h1>
+        <p class="page-subtitle">Toutes les sessions IBM en streaming et téléchargement</p>
+    </div>
+</section>
+
+<!-- FILTRES -->
+<section class="catalogue-filters-bar">
+    <div class="container">
+        <div class="filters-row">
+            <div class="filter-group">
+                <label for="filter-category" class="filter-label">Royaume :</label>
+                <select id="filter-category" class="filter-select">
+                    <option value="">Tous les royaumes</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="filter-search" class="filter-label">Recherche :</label>
+                <div class="search-input-wrap">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                    <input type="text" id="filter-search" class="filter-input" placeholder="Rechercher une vidéo…">
+                </div>
+            </div>
+            <div class="filter-group filter-group--right">
+                <span class="results-count" id="results-count">— vidéos</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- GRILLE VIDÉOS -->
+<section class="catalogue-section">
+    <div class="container">
+        <div class="video-grid" id="catalogue-grid">
+            <div class="loading-state">
+                <div class="loading-spinner"></div>
+                <p>Chargement du catalogue…</p>
+            </div>
+        </div>
+        <div class="empty-state" id="empty-state" style="display:none;">
+            <div class="empty-icon">🏰</div>
+            <h3>Aucune vidéo trouvée</h3>
+            <p>Modifiez vos filtres ou revenez bientôt.</p>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <span class="footer-title">Games of IBM Bob</span>
+            <span class="footer-tagline">Arrow ECS France × IBM Distributor</span>
+        </div>
+        <div class="footer-links">
+            <a href="/catalogue">Catalogue</a>
+            <a href="/#about">À propos</a>
+            <a href="mailto:contact@arrow.com">Contact</a>
+        </div>
+        <div class="footer-legal">
+            <p>© 2025 Arrow ECS France. Tous droits réservés.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="/static/js/api.js"></script>
+<script src="/static/js/catalogue.js"></script>
+</body>
+</html>

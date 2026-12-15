@@ -1,0 +1,65 @@
+version: "3.9"
+
+services:
+  # ─── Base de données PostgreSQL ──────────────────────────────────────────────
+  db:
+    image: postgres:16-alpine
+    container_name: gamesibmbob-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: gamesuser
+      POSTGRES_PASSWORD: changeme          # ← À CHANGER en production
+      POSTGRES_DB: gamesofibmbob
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"                        # Supprimer en prod (accès interne uniquement)
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gamesuser -d gamesofibmbob"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ─── Backend FastAPI ──────────────────────────────────────────────────────────
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: gamesibmbob-api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://gamesuser:changeme@db:5432/gamesofibmbob
+      UPLOAD_DIR: /app/uploads
+      TOKEN_EXPIRY_HOURS: 24
+      SMTP_HOST: ${SMTP_HOST:-smtp.gmail.com}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@gamesofibmbob.fr}
+    volumes:
+      - uploads_data:/app/uploads
+      - ./frontend:/app/frontend:ro
+    ports:
+      - "8000:8000"
+
+  # ─── Reverse proxy Nginx ──────────────────────────────────────────────────────
+  nginx:
+    image: nginx:alpine
+    container_name: gamesibmbob-nginx
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/certs:/etc/nginx/certs:ro    # Certificats SSL (Let's Encrypt)
+      - uploads_data:/var/www/uploads:ro
+
+volumes:
+  postgres_data:
+  uploads_data:

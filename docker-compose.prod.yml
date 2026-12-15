@@ -1,0 +1,68 @@
+version: "3.9"
+
+services:
+  # ─── Base de données PostgreSQL ──────────────────────────────────────────────
+  db:
+    image: postgres:16-alpine
+    container_name: gamesibmbob-db
+    restart: always
+    environment:
+      POSTGRES_USER: ${DB_USER:-gamesuser}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Définir DB_PASSWORD dans .env}
+      POSTGRES_DB: gamesofibmbob
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-gamesuser} -d gamesofibmbob"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ─── Backend FastAPI ──────────────────────────────────────────────────────────
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: gamesibmbob-api
+    restart: always
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file: ./backend/.env
+    environment:
+      DATABASE_URL: postgresql://${DB_USER:-gamesuser}:${DB_PASSWORD}@db:5432/gamesofibmbob
+      UPLOAD_DIR: /app/uploads
+      # Cloudflare R2 — pour le stockage vidéos
+      R2_ENDPOINT:    ${R2_ENDPOINT:-}
+      R2_BUCKET:      ${R2_BUCKET:-}
+      R2_ACCESS_KEY:  ${R2_ACCESS_KEY:-}
+      R2_SECRET_KEY:  ${R2_SECRET_KEY:-}
+      R2_PUBLIC_URL:  ${R2_PUBLIC_URL:-}
+    volumes:
+      - uploads_data:/app/uploads
+      - ../frontend:/app/frontend:ro
+    expose:
+      - "8000"
+
+  # ─── Caddy — reverse proxy + HTTPS automatique ───────────────────────────────
+  caddy:
+    image: caddy:2-alpine
+    container_name: gamesibmbob-caddy
+    restart: always
+    depends_on:
+      - api
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"   # HTTP/3 QUIC
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+      - ../frontend/static:/var/www/static:ro
+
+volumes:
+  postgres_data:
+  uploads_data:
+  caddy_data:
+  caddy_config:

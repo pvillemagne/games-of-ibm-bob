@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">Vidéo — Games of IBM Bob</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="page-player">
+
+<!-- HEADER -->
+<header class="site-header site-header--compact">
+    <div class="header-inner">
+        <div class="logos-bar">
+            <div class="logo-slot">
+                <img src="/static/images/logo-arrow-ecs.png" alt="Arrow ECS France" class="logo-img"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                <div class="logo-placeholder" style="display:none;"><span class="logo-placeholder-text">ARROW ECS FRANCE</span></div>
+            </div>
+            <div class="logo-divider"></div>
+            <div class="logo-slot">
+                <img src="/static/images/logo-ibm-distributor.png" alt="IBM Distributor" class="logo-img"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                <div class="logo-placeholder" style="display:none;"><span class="logo-placeholder-text">IBM DISTRIBUTOR</span></div>
+            </div>
+        </div>
+        <nav class="main-nav">
+            <a href="/" class="nav-link">Accueil</a>
+            <a href="/catalogue" class="nav-link">Catalogue</a>
+            <a href="/#about" class="nav-link">À propos</a>
+        </nav>
+    </div>
+</header>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb-bar">
+    <div class="container">
+        <nav class="breadcrumb">
+            <a href="/">Accueil</a>
+            <span class="bc-sep">›</span>
+            <a href="/catalogue">Catalogue</a>
+            <span class="bc-sep">›</span>
+            <span class="bc-current" id="bc-title">Chargement…</span>
+        </nav>
+    </div>
+</div>
+
+<!-- PLAYER PRINCIPAL -->
+<section class="player-section">
+    <div class="container container--wide">
+        <div class="player-layout">
+
+            <!-- Colonne principale : lecteur + infos -->
+            <div class="player-main">
+                <!-- Lecteur vidéo -->
+                <div class="video-wrapper" id="video-wrapper">
+                    <div class="loading-state loading-state--player">
+                        <div class="loading-spinner"></div>
+                        <p>Chargement de la vidéo…</p>
+                    </div>
+                </div>
+
+                <!-- Métadonnées vidéo -->
+                <div class="video-meta" id="video-meta" style="display:none;">
+                    <div class="video-meta-top">
+                        <div class="video-badges">
+                            <span class="badge badge--category" id="meta-category"></span>
+                            <span class="badge badge--duration" id="meta-duration"></span>
+                        </div>
+                        <div class="video-counters">
+                            <span class="counter-item" id="meta-views">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                                —
+                            </span>
+                        </div>
+                    </div>
+                    <h1 class="video-title-player" id="meta-title">Chargement…</h1>
+                    <p class="video-description-player" id="meta-description"></p>
+                    <div class="video-tags" id="meta-tags"></div>
+                </div>
+
+                <!-- CTA accès YouTube -->
+                <div class="download-cta" id="download-cta" style="display:none;">
+                    <div class="download-cta-inner">
+                        <div class="download-cta-text">
+                            <h3>▶ Accéder à la vidéo complète</h3>
+                            <p>Remplissez un formulaire rapide pour accéder à la vidéo sur YouTube — c'est gratuit.</p>
+                        </div>
+                        <button class="btn btn-download" id="btn-download-open">
+                            Accéder sur YouTube
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar : vidéos similaires -->
+            <aside class="player-sidebar">
+                <h3 class="sidebar-title">Autres batailles</h3>
+                <div class="sidebar-videos" id="sidebar-videos">
+                    <div class="loading-state loading-state--small">
+                        <div class="loading-spinner loading-spinner--small"></div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     MODALE — FORMULAIRE DE TÉLÉCHARGEMENT
+═══════════════════════════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="download-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" style="display:none;">
+    <div class="modal">
+        <button class="modal-close" id="modal-close" aria-label="Fermer">✕</button>
+
+        <!-- Étape 1 : formulaire -->
+        <div id="modal-step-form">
+            <div class="modal-header">
+                <div class="modal-crown">👑</div>
+                <h2 class="modal-title" id="modal-title">Accès au téléchargement</h2>
+                <p class="modal-subtitle">
+                    Renseignez vos coordonnées pour recevoir votre lien de téléchargement.
+                    <br><strong>C'est entièrement gratuit.</strong>
+                </p>
+            </div>
+
+            <form class="download-form" id="download-form" novalidate>
+                <input type="hidden" id="form-video-id" value="">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="f-first-name">Prénom <span class="required">*</span></label>
+                        <input type="text" id="f-first-name" name="first_name" required autocomplete="given-name">
+                    </div>
+                    <div class="form-group">
+                        <label for="f-last-name">Nom <span class="required">*</span></label>
+                        <input type="text" id="f-last-name" name="last_name" required autocomplete="family-name">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="f-email">Adresse e-mail <span class="required">*</span></label>
+                    <input type="email" id="f-email" name="email" required autocomplete="email">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="f-company">Société <span class="required">*</span></label>
+                        <input type="text" id="f-company" name="company" required autocomplete="organization">
+                    </div>
+                    <div class="form-group">
+                        <label for="f-job-title">Fonction</label>
+                        <input type="text" id="f-job-title" name="job_title" autocomplete="organization-title">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="f-phone">Téléphone</label>
+                        <input type="tel" id="f-phone" name="phone" autocomplete="tel">
+                    </div>
+                    <div class="form-group">
+                        <label for="f-country">Pays</label>
+                        <select id="f-country" name="country">
+                            <option value="France" selected>France</option>
+                            <option value="Belgique">Belgique</option>
+                            <option value="Suisse">Suisse</option>
+                            <option value="Luxembourg">Luxembourg</option>
+                            <option value="Canada">Canada</option>
+                            <option value="Autre">Autre</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group form-group--checkbox">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="f-gdpr" name="gdpr_consent" required>
+                        <span class="checkbox-custom"></span>
+                        <span class="checkbox-text">
+                            J'accepte que mes données soient utilisées par Arrow ECS France
+                            dans le cadre de cette demande de téléchargement. <span class="required">*</span>
+                        </span>
+                    </label>
+                </div>
+
+                <div class="form-group form-group--checkbox">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="f-newsletter" name="newsletter_consent">
+                        <span class="checkbox-custom"></span>
+                        <span class="checkbox-text">
+                            Je souhaite recevoir les prochaines actualités IBM d'Arrow ECS France.
+                        </span>
+                    </label>
+                </div>
+
+                <div class="form-error" id="form-error" style="display:none;"></div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-ghost" id="btn-cancel-form">Annuler</button>
+                    <button type="submit" class="btn btn-primary" id="btn-submit-form">
+                        <span class="btn-text">Obtenir mon lien</span>
+                        <span class="btn-loading" style="display:none;">
+                            <span class="spinner-small"></span> Traitement…
+                        </span>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Étape 2 : succès -->
+        <div id="modal-step-success" style="display:none;">
+            <div class="modal-success">
+                <div class="success-icon">🏆</div>
+                <h2>Votre lien est prêt !</h2>
+                <p class="success-desc">Le téléchargement va démarrer automatiquement.<br>
+                   Si ce n'est pas le cas, cliquez sur le bouton ci-dessous.</p>
+                <a href="#" class="btn btn-primary btn-large" id="direct-download-btn" download>
+                    ⬇ Télécharger maintenant
+                </a>
+                <p class="success-note">
+                    Ce lien est valable <strong>24 heures</strong> et à usage unique.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <span class="footer-title">Games of IBM Bob</span>
+            <span class="footer-tagline">Arrow ECS France × IBM Distributor</span>
+        </div>
+        <div class="footer-links">
+            <a href="/catalogue">Catalogue</a>
+            <a href="/#about">À propos</a>
+            <a href="mailto:contact@arrow.com">Contact</a>
+        </div>
+        <div class="footer-legal">
+            <p>© 2025 Arrow ECS France. Tous droits réservés.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="/static/js/api.js"></script>
+<script src="/static/js/player.js"></script>
+</body>
+</html>
