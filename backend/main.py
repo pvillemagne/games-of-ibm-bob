@@ -8,7 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pathlib import Path
 
 from app.models.database import create_tables
-from app.routes import videos, downloads
+from app.routes import videos, downloads, admin
 
 # ─── Initialisation ───────────────────────────────────────────────────────────
 app = FastAPI(
@@ -50,6 +50,7 @@ templates = Jinja2Templates(directory=str(FRONTEND_DIR / "templates"))
 # ─── Routes API ───────────────────────────────────────────────────────────────
 app.include_router(videos.router)
 app.include_router(downloads.router)
+app.include_router(admin.router)
 
 
 # ─── Routes HTML ──────────────────────────────────────────────────────────────
