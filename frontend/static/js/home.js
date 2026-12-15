@@ -83,8 +83,8 @@ function loadHousesGrid(videos) {
 
     if (countEl) {
         countEl.textContent = revealedCount > 0
-            ? `${revealedCount} maison${revealedCount > 1 ? 's révélées' : ' révélée'} sur 12 — ${12 - revealedCount} encore dans l'ombre`
-            : '12 maisons vous attendent — regardez les épisodes pour les découvrir';
+            ? `${revealedCount} royaume${revealedCount > 1 ? 's révélés' : ' révélé'} sur 12 — ${12 - revealedCount} encore dans l'ombre`
+            : '12 royaumes vous attendent — regardez les épisodes pour les découvrir';
     }
 
     grid.innerHTML = '';
@@ -138,10 +138,10 @@ function buildHouseCard(house, episodeSlot) {
                 <div class="house-motto">${escapeHtml(house.motto)}</div>
                 <div class="house-footer">
                     <span class="house-ep-count">${epCount} épisode${epCount > 1 ? 's' : ''}</span>
-                    <span class="house-watch-link">Voir →</span>
+                    <span class="house-watch-link">Explorer →</span>
                 </div>
             </div>`;
-        // Clic → catalogue filtré par maison
+        // Clic → catalogue filtré par royaume
         card.addEventListener('click', () => {
             window.location.href = `/catalogue?house=${encodeURIComponent(house.key)}`;
         });

@@ -2,7 +2,7 @@
 Script utilitaire pour ajouter des épisodes en base de données.
 Usage : python add_video.py
 
-Les 5 maisons connues de la Saison 1 :
+Les 5 royaumes connus de la Saison 1 :
   - watsonx        🤖  #7c5cd8
   - Orchestrate    🔄  #0062ff
   - Mainframe      🏛️  #00a07a
@@ -56,10 +56,10 @@ def add_video_interactive():
     ep_num       = input("Numéro d'épisode (1-12)            : ").strip()
     episode_number = int(ep_num) if ep_num else None
 
-    print("\nMaisons connues :")
+    print("\nRoyaumes connus :")
     for name, info in KNOWN_HOUSES.items():
         print(f"  {info['icon']}  {name.title()}")
-    house_input = input("\nNom de la Maison révélée           : ").strip()
+    house_input = input("\nNom du Royaume révélé              : ").strip()
     house       = house_input or None
     house_key   = house_input.lower()
 
@@ -71,7 +71,7 @@ def add_video_interactive():
     else:
         house_icon  = input("Icône emoji (ex: 🤖)               : ").strip() or "🏰"
         house_color = input("Couleur hex (ex: #7c5cd8)          : ").strip() or "#c9a84c"
-        house_motto = input("Devise de la maison                : ").strip() or None
+        house_motto = input("Devise du royaume                  : ").strip() or None
 
     # YouTube
     print("\n─── YouTube ───────────────────────────────")

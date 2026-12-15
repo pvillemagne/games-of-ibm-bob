@@ -11,20 +11,20 @@ const API_BASE = '';  // même origine
    Les maisons non encore révélées restent "scellées" (sealed).
    ═══════════════════════════════════════════════════════════════════════════ */
 const HOUSES_SEASON_1 = [
-    // Les 5 maisons visibles sur l'image principale
-    { key: 'watsonx',     label: 'House watsonx',     icon: '🤖', color: '#7c5cd8', borderColor: '#a78bfa', motto: 'La donnée intelligente, au service de vos idées' },
-    { key: 'orchestrate', label: 'House Orchestrate',  icon: '🔄', color: '#0062ff', borderColor: '#4589ff', motto: 'Orchestrer. Automatiser. Accélérer.' },
-    { key: 'mainframe',   label: 'House Mainframe',    icon: '🏛️', color: '#00a07a', borderColor: '#34d399', motto: 'La puissance éprouvée. L\'avenir assuré.' },
-    { key: 'ibm bob',     label: 'House IBM Bob',      icon: '👑', color: '#c9a84c', borderColor: '#e8d070', motto: 'Votre copilote IA pour tout construire' },
-    { key: 'dev',         label: 'House Dev',          icon: '💻', color: '#e34c26', borderColor: '#f87171', motto: 'Générer. Expliquer. Optimiser. Déployer.' },
-    // 7 maisons encore scellées (révélées au fil des épisodes 6→12)
-    { key: null, label: '???', icon: '🔒', color: '#1a1a2e', borderColor: '#2a2a4a', motto: 'Épisode 6 — La maison sera révélée…', sealed: true },
-    { key: null, label: '???', icon: '🔒', color: '#1a1a2e', borderColor: '#2a2a4a', motto: 'Épisode 7 — La maison sera révélée…', sealed: true },
-    { key: null, label: '???', icon: '🔒', color: '#1a1a2e', borderColor: '#2a2a4a', motto: 'Épisode 8 — La maison sera révélée…', sealed: true },
-    { key: null, label: '???', icon: '🔒', color: '#1a1a2e', borderColor: '#2a2a4a', motto: 'Épisode 9 — La maison sera révélée…', sealed: true },
-    { key: null, label: '???', icon: '🔒', color: '#1a1a2e', borderColor: '#2a2a4a', motto: 'Épisode 10 — La maison sera révélée…', sealed: true },
-    { key: null, label: '???', icon: '🔒', color: '#1a1a2e', borderColor: '#2a2a4a', motto: 'Épisode 11 — La maison sera révélée…', sealed: true },
-    { key: null, label: '???', icon: '🔒', color: '#1a1a2e', borderColor: '#2a2a4a', motto: 'Épisode 12 — La maison sera révélée…', sealed: true },
+    // Les 5 royaumes visibles sur l'image principale
+    { key: 'watsonx',     label: 'Royaume watsonx',     icon: '🤖', color: '#7c5cd8', borderColor: '#a78bfa', motto: 'La donnée intelligente, au service de vos idées' },
+    { key: 'orchestrate', label: 'Royaume Orchestrate',  icon: '🔄', color: '#0062ff', borderColor: '#4589ff', motto: 'Orchestrer. Automatiser. Accélérer.' },
+    { key: 'mainframe',   label: 'Royaume Mainframe',    icon: '🏛️', color: '#00a07a', borderColor: '#34d399', motto: 'La puissance éprouvée. L\'avenir assuré.' },
+    { key: 'ibm bob',     label: 'Royaume IBM Bob',      icon: '👑', color: '#c9a84c', borderColor: '#e8d070', motto: 'Votre copilote IA pour tout construire' },
+    { key: 'dev',         label: 'Royaume Dev',          icon: '💻', color: '#e34c26', borderColor: '#f87171', motto: 'Générer. Expliquer. Optimiser. Déployer.' },
+    // 7 royaumes encore scellés (révélés au fil des épisodes 6→12)
+    { key: null, label: '???', icon: '🔒', color: '#1a1a2e', borderColor: '#2a2a4a', motto: 'Épisode 6 — Le royaume sera révélé…', sealed: true },
+    { key: null, label: '???', icon: '🔒', color: '#1a1a2e', borderColor: '#2a2a4a', motto: 'Épisode 7 — Le royaume sera révélé…', sealed: true },
+    { key: null, label: '???', icon: '🔒', color: '#1a1a2e', borderColor: '#2a2a4a', motto: 'Épisode 8 — Le royaume sera révélé…', sealed: true },
+    { key: null, label: '???', icon: '🔒', color: '#1a1a2e', borderColor: '#2a2a4a', motto: 'Épisode 9 — Le royaume sera révélé…', sealed: true },
+    { key: null, label: '???', icon: '🔒', color: '#1a1a2e', borderColor: '#2a2a4a', motto: 'Épisode 10 — Le royaume sera révélé…', sealed: true },
+    { key: null, label: '???', icon: '🔒', color: '#1a1a2e', borderColor: '#2a2a4a', motto: 'Épisode 11 — Le royaume sera révélé…', sealed: true },
+    { key: null, label: '???', icon: '🔒', color: '#1a1a2e', borderColor: '#2a2a4a', motto: 'Épisode 12 — Le royaume sera révélé…', sealed: true },
 ];
 
 const Api = {
