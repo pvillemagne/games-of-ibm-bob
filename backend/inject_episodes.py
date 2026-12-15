@@ -88,12 +88,12 @@ EPISODES = [
                           "explorez comment IBM Bob permet d'identifier les opportunités de modernisation, "
                           "d'anticiper les impacts et d'améliorer la gouvernance à travers des cas d'usage "
                           "et des démonstrations concrètes !",
-        "house":          "ibm bob",
-        "house_color":    "#c9a84c",
-        "house_icon":     "👑",
-        "house_motto":    "Votre copilote IA pour tout construire",
+        "house":          "transition",
+        "house_color":    "#7c5cd8",
+        "house_icon":     "🔮",
+        "house_motto":    "Moderniser. Transformer. Gouverner.",
         "category":       "spinoff",
-        "tags":           "spinoff,ibm bob,DG,DSI,modernisation,IA,stratégie",
+        "tags":           "spinoff,transition numérique,DG,DSI,modernisation,IA,stratégie",
         "youtube_id":     "IITWDZJbQ6A",   # ✅ disponible
         "box_url":        "https://app.box.com/s/1znhm73hnbi9eisojj2znnwmclmy7sgp",
         "published":      True,

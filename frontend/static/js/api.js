@@ -156,12 +156,13 @@ const Api = {
      */
     houseBadgeClass(house) {
         const map = {
-            'watsonx':    'badge--house-watsonx',
-            'orchestrate':'badge--house-orchestrate',
-            'ibm i':      'badge--house-mainframe',
-            'mainframe':  'badge--house-mainframe',
-            'ibm bob':    'badge--house-ibmbob',
-            'dev':        'badge--house-dev',
+            'watsonx':     'badge--house-watsonx',
+            'orchestrate': 'badge--house-orchestrate',
+            'ibm i':       'badge--house-mainframe',
+            'mainframe':   'badge--house-mainframe',
+            'ibm bob':     'badge--house-ibmbob',
+            'dev':         'badge--house-dev',
+            'transition':  'badge--spinoff',
         };
         return map[(house || '').toLowerCase()] || 'badge--category';
     },
