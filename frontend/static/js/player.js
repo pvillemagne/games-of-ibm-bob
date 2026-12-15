@@ -27,10 +27,10 @@ async function loadVideo() {
     try {
         const video = await Api.getVideo(VIDEO_ID);
         renderPlayer(video);
-        renderMeta(video);
+        try { renderMeta(video); } catch(em) { console.warn('renderMeta:', em); }
     } catch (e) {
         console.error('loadVideo error:', e);
-        showPlayerError('Vidéo introuvable ou indisponible. (' + e.message + ')');
+        showPlayerError('Vidéo introuvable ou indisponible.');
     }
 }
 
