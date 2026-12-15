@@ -43,7 +43,7 @@ EPISODES = [
         "house_motto":    "Votre copilote IA pour tout construire",
         "category":       "ibm bob",
         "youtube_id":     "SAh1reAMLYI",   # ✅ disponible
-        "box_url":        "",               # ⏳ à renseigner — lien Box.com de téléchargement
+        "box_url":        "https://app.box.com/s/ukbkcemp3ss9fxd1i15b9fpavsa41qj1",
         "published":      True,
     },
     {
