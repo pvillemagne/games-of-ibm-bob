@@ -1,0 +1,304 @@
+#!/usr/bin/env python3
+"""
+inject_episodes.py — Injecte tous les épisodes de la Saison 1 en production.
+
+Usage :
+    python inject_episodes.py                   # injecte tous les épisodes publiés
+    python inject_episodes.py --dry-run         # affiche ce qui serait injecté
+    python inject_episodes.py --episode 3       # injecte uniquement l'épisode 3
+    python inject_episodes.py --status          # liste les épisodes en production
+
+Variables d'environnement :
+    API_URL      (défaut : https://games-of-ibm-bob.onrender.com)
+    ADMIN_TOKEN  (défaut : LSYzqQ2m3gSJ5DsobuFdXQ0AbPFBpgDmAL6tAQ6yOoU)
+"""
+
+import sys
+import os
+import json
+import argparse
+import urllib.request
+import urllib.error
+
+# ─── Configuration ────────────────────────────────────────────────────────────
+API_URL     = os.getenv("API_URL",     "https://games-of-ibm-bob.onrender.com")
+ADMIN_TOKEN = os.getenv("ADMIN_TOKEN", "LSYzqQ2m3gSJ5DsobuFdXQ0AbPFBpgDmAL6tAQ6yOoU")
+
+# ─── Catalogue Saison 1 ───────────────────────────────────────────────────────
+# Remplissez youtube_id dès qu'une vidéo est disponible sur YouTube.
+# published=False  → visible en base mais masqué sur le site public
+# published=True   → visible sur le site
+
+EPISODES = [
+    {
+        "episode_number": 1,
+        "title":          "La Découverte du Royaume",
+        "description":    "Saison 1, Épisode 1 — La naissance de la saga Games of IBM Bob. "
+                          "Découvrez IBM Bob, votre copilote IA, et comment il peut transformer "
+                          "votre façon de travailler au quotidien.",
+        "season":         1,
+        "house":          "ibm bob",
+        "house_color":    "#c9a84c",
+        "house_icon":     "👑",
+        "house_motto":    "Votre copilote IA pour tout construire",
+        "category":       "ibm bob",
+        "youtube_id":     "SAh1reAMLYI",   # ✅ disponible
+        "published":      True,
+    },
+    {
+        "episode_number": 2,
+        "title":          "Les Secrets de watsonx",
+        "description":    "Saison 1, Épisode 2 — Plongez dans le Royaume watsonx et découvrez "
+                          "comment l'IA générative d'IBM peut accélérer vos projets data.",
+        "season":         1,
+        "house":          "watsonx",
+        "house_color":    "#7c5cd8",
+        "house_icon":     "🤖",
+        "house_motto":    "La donnée intelligente, au service de vos idées",
+        "category":       "watsonx",
+        "youtube_id":     "5_iVVIe1Udc",   # ✅ disponible
+        "published":      True,
+    },
+    {
+        "episode_number": 3,
+        "title":          "L'Alliance Orchestrate",
+        "description":    "Saison 1, Épisode 3 — Découvrez IBM watsonx Orchestrate et comment "
+                          "automatiser vos workflows métier avec l'IA.",
+        "season":         1,
+        "house":          "orchestrate",
+        "house_color":    "#0062ff",
+        "house_icon":     "🔄",
+        "house_motto":    "Orchestrer. Automatiser. Accélérer.",
+        "category":       "orchestrate",
+        "youtube_id":     "",               # ⏳ à renseigner
+        "published":      False,
+    },
+    {
+        "episode_number": 4,
+        "title":          "La Forteresse Mainframe",
+        "description":    "Saison 1, Épisode 4 — Explorez le Royaume Mainframe : IBM Z, "
+                          "la puissance éprouvée au service du futur.",
+        "season":         1,
+        "house":          "mainframe",
+        "house_color":    "#00a07a",
+        "house_icon":     "🏛️",
+        "house_motto":    "La puissance éprouvée. L'avenir assuré.",
+        "category":       "mainframe",
+        "youtube_id":     "",               # ⏳ à renseigner
+        "published":      False,
+    },
+    {
+        "episode_number": 5,
+        "title":          "Le Grimoire du Développeur",
+        "description":    "Saison 1, Épisode 5 — Entrez dans le Royaume Dev : générer, "
+                          "expliquer, optimiser et déployer avec IBM.",
+        "season":         1,
+        "house":          "dev",
+        "house_color":    "#e34c26",
+        "house_icon":     "💻",
+        "house_motto":    "Générer. Expliquer. Optimiser. Déployer.",
+        "category":       "dev",
+        "youtube_id":     "",               # ⏳ à renseigner
+        "published":      False,
+    },
+    {
+        "episode_number": 6,
+        "title":          "Le Sixième Royaume",
+        "description":    "Saison 1, Épisode 6 — Un nouveau royaume se révèle…",
+        "season":         1,
+        "house":          "",               # ⏳ à renseigner
+        "house_color":    "#1a1a2e",
+        "house_icon":     "🔒",
+        "house_motto":    "Épisode 6 — Le royaume sera révélé…",
+        "category":       "",               # ⏳ à renseigner
+        "youtube_id":     "",               # ⏳ à renseigner
+        "published":      False,
+    },
+    {
+        "episode_number": 7,
+        "title":          "Le Septième Royaume",
+        "description":    "Saison 1, Épisode 7 — Un nouveau royaume se révèle…",
+        "season":         1,
+        "house":          "",
+        "house_color":    "#1a1a2e",
+        "house_icon":     "🔒",
+        "house_motto":    "Épisode 7 — Le royaume sera révélé…",
+        "category":       "",
+        "youtube_id":     "",
+        "published":      False,
+    },
+    {
+        "episode_number": 8,
+        "title":          "Le Huitième Royaume",
+        "description":    "Saison 1, Épisode 8 — Un nouveau royaume se révèle…",
+        "season":         1,
+        "house":          "",
+        "house_color":    "#1a1a2e",
+        "house_icon":     "🔒",
+        "house_motto":    "Épisode 8 — Le royaume sera révélé…",
+        "category":       "",
+        "youtube_id":     "",
+        "published":      False,
+    },
+    {
+        "episode_number": 9,
+        "title":          "Le Neuvième Royaume",
+        "description":    "Saison 1, Épisode 9 — Un nouveau royaume se révèle…",
+        "season":         1,
+        "house":          "",
+        "house_color":    "#1a1a2e",
+        "house_icon":     "🔒",
+        "house_motto":    "Épisode 9 — Le royaume sera révélé…",
+        "category":       "",
+        "youtube_id":     "",
+        "published":      False,
+    },
+    {
+        "episode_number": 10,
+        "title":          "Le Dixième Royaume",
+        "description":    "Saison 1, Épisode 10 — Un nouveau royaume se révèle…",
+        "season":         1,
+        "house":          "",
+        "house_color":    "#1a1a2e",
+        "house_icon":     "🔒",
+        "house_motto":    "Épisode 10 — Le royaume sera révélé…",
+        "category":       "",
+        "youtube_id":     "",
+        "published":      False,
+    },
+    {
+        "episode_number": 11,
+        "title":          "Le Onzième Royaume",
+        "description":    "Saison 1, Épisode 11 — Un nouveau royaume se révèle…",
+        "season":         1,
+        "house":          "",
+        "house_color":    "#1a1a2e",
+        "house_icon":     "🔒",
+        "house_motto":    "Épisode 11 — Le royaume sera révélé…",
+        "category":       "",
+        "youtube_id":     "",
+        "published":      False,
+    },
+    {
+        "episode_number": 12,
+        "title":          "Le Grand Finale — Saison 1",
+        "description":    "Saison 1, Épisode 12 — Le dernier royaume se révèle. "
+                          "Le grand finale de la Saison 1 de Games of IBM Bob.",
+        "season":         1,
+        "house":          "",
+        "house_color":    "#c9a84c",
+        "house_icon":     "🏆",
+        "house_motto":    "Épisode 12 — Le royaume final se révèle…",
+        "category":       "",
+        "youtube_id":     "",
+        "published":      False,
+    },
+]
+
+# ─── Helpers ──────────────────────────────────────────────────────────────────
+
+def api_call(method, path, body=None):
+    import ssl
+    url  = f"{API_URL}{path}"
+    data = json.dumps(body).encode() if body else None
+    req  = urllib.request.Request(
+        url, data=data, method=method,
+        headers={
+            "Content-Type":  "application/json",
+            "x-admin-token": ADMIN_TOKEN,
+        }
+    )
+    # Sur macOS le certificat système peut manquer — on désactive la vérif en dev local
+    ctx = ssl.create_default_context()
+    ctx.check_hostname = False
+    ctx.verify_mode    = ssl.CERT_NONE
+    try:
+        with urllib.request.urlopen(req, timeout=30, context=ctx) as resp:
+            return json.loads(resp.read()), resp.status
+    except urllib.error.HTTPError as e:
+        return json.loads(e.read()), e.code
+
+
+def inject_episode(ep, dry_run=False):
+    num = ep["episode_number"]
+    # On n'injecte que les épisodes avec un youtube_id OU les épisodes publiés
+    payload = {k: v for k, v in ep.items() if v != ""}
+    # Forcer youtube_id à None si vide
+    if not ep.get("youtube_id"):
+        payload.pop("youtube_id", None)
+
+    if dry_run:
+        status = "✅ publié" if ep["published"] else "⏳ non publié"
+        yt = ep.get("youtube_id") or "(sans YouTube)"
+        print(f"  Ep{num:02d} [{status}] — {ep['title']} — {yt}")
+        return True
+
+    result, code = api_call("POST", "/api/admin/videos", payload)
+    if code in (200, 201):
+        action = "mis à jour" if code == 200 else "créé"
+        print(f"  ✅ Ep{num:02d} {action} — ID={result.get('id')} — {ep['title']}")
+        return True
+    else:
+        print(f"  ❌ Ep{num:02d} ERREUR {code} — {result}")
+        return False
+
+
+def print_status():
+    result, code = api_call("GET", "/api/videos/?limit=50&published_only=false")
+    if code != 200:
+        # Essayer sans published_only
+        result, code = api_call("GET", "/api/videos/?limit=50")
+    if code != 200:
+        print(f"❌ Erreur API {code}: {result}")
+        return
+    videos = result if isinstance(result, list) else result.get("items", [])
+    print(f"\n📊 {len(videos)} épisode(s) en production ({API_URL}):\n")
+    for v in sorted(videos, key=lambda x: x.get("episode_number") or 0):
+        pub  = "✅" if v.get("published") else "⏳"
+        yt   = v.get("youtube_id") or "(sans YouTube)"
+        ep   = v.get("episode_number") or "?"
+        print(f"  {pub} Ep{str(ep):>2} ID={v['id']:>3} — {v['title'][:50]:<50} [{yt}]")
+    print()
+
+
+# ─── Main ─────────────────────────────────────────────────────────────────────
+
+def main():
+    parser = argparse.ArgumentParser(description="Injecte les épisodes Saison 1 en production")
+    parser.add_argument("--dry-run",  action="store_true", help="Affiche sans injecter")
+    parser.add_argument("--episode",  type=int,            help="Injecte un seul épisode")
+    parser.add_argument("--status",   action="store_true", help="Liste les épisodes en production")
+    args = parser.parse_args()
+
+    if args.status:
+        print_status()
+        return
+
+    episodes = EPISODES
+    if args.episode:
+        episodes = [e for e in EPISODES if e["episode_number"] == args.episode]
+        if not episodes:
+            print(f"❌ Épisode {args.episode} introuvable dans le catalogue.")
+            sys.exit(1)
+
+    mode = "DRY RUN" if args.dry_run else "INJECTION"
+    print(f"\n🎬 Games of IBM Bob — Saison 1 ({mode})")
+    print(f"   API: {API_URL}\n")
+
+    ok = err = 0
+    for ep in episodes:
+        if inject_episode(ep, dry_run=args.dry_run):
+            ok += 1
+        else:
+            err += 1
+
+    print(f"\n{'─'*60}")
+    if args.dry_run:
+        print(f"   {ok} épisode(s) seraient injectés.")
+    else:
+        print(f"   {ok} injecté(s), {err} erreur(s).")
+    print()
+
+
+if __name__ == "__main__":
+    main()
