@@ -156,7 +156,7 @@ EPISODES = [
         "house_motto":    "Connecter. Intégrer. Accélérer.",
         "category":       "api",
         "youtube_id":     "vJ4oXK-ssRM",   # ✅ disponible
-        "box_url":        "",               # ⏳ à renseigner
+        "box_url":        "https://app.box.com/s/3bpk8e4pm2gvx2sswdkd2jxmivwtlhhn",
         "published":      True,
     },
     {
