@@ -177,15 +177,17 @@ function buildEpisodeCard(video) {
     const card    = document.createElement('article');
     card.className = 'video-card';
 
-    const thumbUrl  = Api.thumbnailUrl(video);
+    const thumbUrlHD = Api.thumbnailUrlHD(video);   // maxresdefault — pas de bandes noires
+    const thumbUrlSD = Api.thumbnailUrl(video);      // hqdefault — fallback
     const houseInfo = video.house ? Api.getHouseByKey(video.house) : null;
     const houseColor = houseInfo?.color || video.house_color || '#c9a84c';
     const houseBorder = houseInfo?.borderColor || houseColor;
     const houseIcon  = houseInfo?.icon || video.house_icon || '🎬';
     const houseLabel = houseInfo?.label || video.house || '';
 
-    const thumbHtml = thumbUrl
-        ? `<img src="${thumbUrl}" alt="${escapeHtml(video.title)}" loading="lazy">`
+    const thumbHtml = thumbUrlHD
+        ? `<img src="${thumbUrlHD}" alt="${escapeHtml(video.title)}" loading="lazy"
+               onerror="this.src='${thumbUrlSD}'">`
         : `<div class="card-thumbnail-placeholder" style="background:linear-gradient(135deg,${houseColor}22,${houseColor}44);">
                <span class="placeholder-icon">${houseIcon}</span>
            </div>`;
