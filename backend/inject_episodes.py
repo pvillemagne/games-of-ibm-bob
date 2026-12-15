@@ -142,7 +142,13 @@ EPISODES = [
     {
         "episode_number": 6,
         "title":          "Le Royaume des API remporte une bataille !",
-        "description":    "",               # ⏳ à renseigner
+        "description":    "⚔️ Découvrez comment l'alliance entre IBM Bob et IBM webMethods révolutionne "
+                          "l'intégration des applications, des API et des données, simplifie les "
+                          "architectures hybrides et accélère la modernisation grâce à l'IA générative "
+                          "et agentique.\n\n"
+                          "🚀 Avec Thibaut Volpoet (E-Mothep) et Patrice Villemagne (Arrow ECS France), "
+                          "explorez les synergies entre IBM Bob et IBM webMethods à travers des cas "
+                          "d'usage, des démonstrations concrètes et des retours d'expérience !",
         "season":         1,
         "house":          "api",
         "house_color":    "#0891b2",
