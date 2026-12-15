@@ -47,15 +47,15 @@ EPISODES = [
     },
     {
         "episode_number": 2,
-        "title":          "Les Secrets de watsonx",
-        "description":    "Saison 1, Épisode 2 — Plongez dans le Royaume watsonx et découvrez "
-                          "comment l'IA générative d'IBM peut accélérer vos projets data.",
+        "title":          "Les Secrets de l'IBM i",
+        "description":    "Saison 1, Épisode 2 — Plongez dans le Royaume de l'IBM i et découvrez "
+                          "la puissance éprouvée de cette plateforme au service du futur.",
         "season":         1,
-        "house":          "watsonx",
-        "house_color":    "#7c5cd8",
-        "house_icon":     "🤖",
-        "house_motto":    "La donnée intelligente, au service de vos idées",
-        "category":       "watsonx",
+        "house":          "mainframe",
+        "house_color":    "#00a07a",
+        "house_icon":     "🏛️",
+        "house_motto":    "La puissance éprouvée. L'avenir assuré.",
+        "category":       "mainframe",
         "youtube_id":     "5_iVVIe1Udc",   # ✅ disponible
         "published":      True,
     },
