@@ -28,7 +28,15 @@ app.add_middleware(
 
 # ─── Répertoires ──────────────────────────────────────────────────────────────
 BASE_DIR = Path(__file__).parent
-FRONTEND_DIR = BASE_DIR.parent / "frontend"
+
+# En production Render, le repo est cloné tel quel — frontend/ est à côté de backend/
+# On cherche d'abord ../frontend (structure locale), puis ./frontend (si deploy flat)
+_frontend_candidates = [
+    BASE_DIR.parent / "frontend",   # local : Games of IBM Bob/frontend/
+    BASE_DIR / "frontend",          # fallback
+]
+FRONTEND_DIR = next((p for p in _frontend_candidates if p.exists()), _frontend_candidates[0])
+
 UPLOAD_DIR = Path(os.getenv("UPLOAD_DIR", str(BASE_DIR.parent / "uploads")))
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 

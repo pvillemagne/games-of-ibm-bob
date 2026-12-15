@@ -1,0 +1,39 @@
+services:
+  # ─── Backend FastAPI ──────────────────────────────────────────────────────────
+  - type: web
+    name: games-of-ibm-bob
+    runtime: python
+    region: frankfurt          # serveur en Europe
+    plan: free                 # tier gratuit Render
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: games-of-ibm-bob-db
+          property: connectionString
+      - key: UPLOAD_DIR
+        value: /tmp/uploads
+      - key: TOKEN_EXPIRY_HOURS
+        value: 24
+      - key: PYTHON_VERSION
+        value: 3.12.0
+      # Optionnel — notifications e-mail admin
+      # - key: SMTP_HOST
+      #   value: smtp.gmail.com
+      # - key: SMTP_USER
+      #   sync: false   # à renseigner manuellement dans le dashboard Render
+      # - key: SMTP_PASSWORD
+      #   sync: false
+      # - key: ADMIN_EMAIL
+      #   sync: false
+    autoDeploy: true            # redéploiement automatique à chaque git push
+
+  # ─── Base de données PostgreSQL ──────────────────────────────────────────────
+databases:
+  - name: games-of-ibm-bob-db
+    databaseName: gamesofibmbob
+    user: gamesuser
+    plan: free                  # 1 Go PostgreSQL gratuit sur Render
+    region: frankfurt
