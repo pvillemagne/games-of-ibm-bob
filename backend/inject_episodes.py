@@ -95,7 +95,7 @@ EPISODES = [
         "category":       "spinoff",
         "tags":           "spinoff,ibm bob,DG,DSI,modernisation,IA,stratégie",
         "youtube_id":     "IITWDZJbQ6A",   # ✅ disponible
-        "box_url":        "",               # ⏳ à renseigner
+        "box_url":        "https://app.box.com/s/1znhm73hnbi9eisojj2znnwmclmy7sgp",
         "published":      True,
     },
     # ── SAISON 1 (suite) ──────────────────────────────────────────────────────
