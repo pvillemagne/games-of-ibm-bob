@@ -29,7 +29,8 @@ async function loadVideo() {
         renderPlayer(video);
         renderMeta(video);
     } catch (e) {
-        showPlayerError('Vidéo introuvable ou indisponible.');
+        console.error('loadVideo error:', e);
+        showPlayerError('Vidéo introuvable ou indisponible. (' + e.message + ')');
     }
 }
 
@@ -68,7 +69,8 @@ function renderMeta(video) {
     if (bcTitle) bcTitle.textContent = video.title;
 
     // Titre de la page
-    document.getElementById('page-title').textContent = `${video.title} — Games of IBM Bob`;
+    const pageTitle = document.getElementById('page-title');
+    if (pageTitle) pageTitle.textContent = `${video.title} — Games of IBM Bob`;
 
     // Badges
     const catEl = document.getElementById('meta-category');
