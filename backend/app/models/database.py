@@ -49,6 +49,8 @@ class Video(Base):
     youtube_url = Column(String(200))                       # URL complète (calculée)
     # ── Box.com ───────────────────────────────────────────────────────────────
     box_url = Column(String(500))                           # Lien Box.com de téléchargement direct
+    # ── Thumbnail personnalisée ───────────────────────────────────────────────
+    thumbnail_url = Column(String(500))                     # URL vignette personnalisée (priorité sur YouTube)
 
 
 class DownloadRequest(Base):
@@ -91,7 +93,8 @@ def _run_migrations():
     """Applique les migrations de colonnes manquantes (ALTER TABLE ADD COLUMN IF NOT EXISTS)."""
     migrations = [
         # Format : (table, colonne, définition SQL)
-        ("videos", "box_url",    "VARCHAR(500)"),
+        ("videos", "box_url",         "VARCHAR(500)"),
+        ("videos", "thumbnail_url",   "VARCHAR(500)"),
         ("videos", "youtube_id", "VARCHAR(20)"),
         ("videos", "youtube_url","VARCHAR(200)"),
     ]

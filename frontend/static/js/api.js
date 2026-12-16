@@ -125,6 +125,7 @@ const Api = {
      *   mqdefault.jpg     (320x180)
      */
     thumbnailUrl(video) {
+        if (video.thumbnail_url) return video.thumbnail_url;   // vignette personnalisée prioritaire
         if (video.youtube_id) {
             return `https://img.youtube.com/vi/${video.youtube_id}/sddefault.jpg`;
         }
@@ -132,16 +133,12 @@ const Api = {
     },
 
     thumbnailUrlHD(video) {
+        if (video.thumbnail_url) return video.thumbnail_url;   // vignette personnalisée prioritaire
         if (video.youtube_id) {
             return `https://img.youtube.com/vi/${video.youtube_id}/maxresdefault.jpg`;
         }
         return null;
     },
-
-    // Vérifie si une URL de thumbnail YouTube est valide (pas l'image grise placeholder)
-    // hqdefault = 480×360 mais peut être un placeholder gris (33kb)
-    // sddefault = 640×480, généralement disponible
-    // maxresdefault = 1280×720, pas toujours disponible
 
     youtubeEmbedUrl(youtube_id, options = {}) {
         const params = new URLSearchParams({
