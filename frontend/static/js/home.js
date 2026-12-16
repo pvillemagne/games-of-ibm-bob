@@ -188,12 +188,15 @@ function buildEpisodeCard(video) {
     const houseIcon  = houseInfo?.icon || video.house_icon || '🎬';
     const houseLabel = houseInfo?.label || video.house || '';
 
+    const thumbMQ  = video.youtube_id ? `https://img.youtube.com/vi/${video.youtube_id}/mqdefault.jpg` : null;
     const thumbHtml = thumbUrlHD
         ? `<img src="${thumbUrlHD}" alt="${escapeHtml(video.title)}" loading="lazy"
                onerror="this.onerror=null;this.src='${thumbUrlSD}'">`
-        : `<div class="card-thumbnail-placeholder" style="background:linear-gradient(135deg,${houseColor}22,${houseColor}44);">
+        : (thumbMQ
+            ? `<img src="${thumbMQ}" alt="${escapeHtml(video.title)}" loading="lazy">`
+            : `<div class="card-thumbnail-placeholder" style="background:linear-gradient(135deg,${houseColor}22,${houseColor}44);">
                <span class="placeholder-icon">${houseIcon}</span>
-           </div>`;
+           </div>`);
 
     const isSpinoff = Api.isSpinoff(video);
     const epBadge = video.episode_number
