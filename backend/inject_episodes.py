@@ -206,16 +206,25 @@ EPISODES = [
     },
     {
         "episode_number": 8,
-        "title":          "Le Huitième Royaume",
-        "description":    "Saison 1, Épisode 8 — Un nouveau royaume se révèle…",
+        "title":          "Le Royaume de la Performance – Quand IBM Bob rencontre IBM Planning Analytics !",
+        "description":    "⚔️ Découvrez comment l'alliance entre IBM Bob et IBM Planning Analytics "
+                          "ouvre de nouvelles perspectives pour accélérer la modélisation financière, "
+                          "automatiser les processus de planification, optimiser les prévisions et "
+                          "faciliter la prise de décision grâce à l'IA générative et agentique.\n\n"
+                          "🚀 Avec Jean-Philippe Audoynaud (IBM), Alain Airom (IBM) et Patrice "
+                          "Villemagne (Arrow ECS France), explorez les synergies entre IBM Bob et "
+                          "IBM Planning Analytics pour améliorer la productivité des équipes, "
+                          "anticiper les défis, simuler les futurs possibles et piloter la performance "
+                          "de votre royaume avec confiance !",
         "season":         1,
-        "house":          "",
-        "house_color":    "#1a1a2e",
-        "house_icon":     "🔒",
-        "house_motto":    "Épisode 8 — Le royaume sera révélé…",
-        "category":       "",
-        "youtube_id":     "",
-        "published":      False,
+        "house":          "planning",
+        "house_color":    "#0d9488",
+        "house_icon":     "📊",
+        "house_motto":    "Modéliser. Anticiper. Piloter.",
+        "category":       "planning",
+        "youtube_id":     "AJlBDQ-CJi4",   # ✅ disponible
+        "box_url":        "https://app.box.com/s/oc5qenw8vt14fy0dqpl57wsgg90ujota",
+        "published":      True,
     },
     {
         "episode_number": 9,
