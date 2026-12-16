@@ -21,7 +21,7 @@ const HOUSES_SEASON_1 = [
     { key: 'api',         label: 'Royaume des API',                  icon: '🔗', color: '#0891b2', borderColor: '#22d3ee', motto: 'Connecter. Intégrer. Accélérer.' },
     { key: 'souverainete',   label: 'Royaume Souveraineté',          icon: '🛡️', color: '#be185d', borderColor: '#f472b6', motto: 'Souveraineté. Sécurité. Confidentialité.' },
     { key: 'cybersecurite',  label: 'Royaume Cybersécurité',         icon: '🔐', color: '#dc2626', borderColor: '#f87171', motto: 'Protéger. Détecter. Défendre.' },
-    { key: 'planning',       label: 'Royaume Performance',           icon: '📊', color: '#0d9488', borderColor: '#2dd4bf', motto: 'Modéliser. Anticiper. Piloter.' },
+    { key: 'planning',       label: 'Royaume Analytics',             icon: '📊', color: '#0d9488', borderColor: '#2dd4bf', motto: 'Modéliser. Anticiper. Piloter.' },
     // Royaumes encore scellés (révélés au fil des épisodes 9→12)
     { key: null, label: '???', icon: '🔒', color: '#1a1a2e', borderColor: '#2a2a4a', motto: 'Épisode 9 — Le royaume sera révélé…', sealed: true },
     { key: null, label: '???', icon: '🔒', color: '#1a1a2e', borderColor: '#2a2a4a', motto: 'Épisode 10 — Le royaume sera révélé…', sealed: true },
