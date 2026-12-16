@@ -117,7 +117,7 @@ EPISODES = [
         "house_motto":    "Souveraineté. Sécurité. Confidentialité.",
         "category":       "spinoff",
         "tags":           "spinoff,spinoff_number=2,souveraineté,on-premises,sécurité,IBM Bob",
-        "youtube_id":     "efh_dqkZQis",  # ✅ disponible
+        "youtube_id":     "efh_dqkZQis",  # ✅ disponible — thumbnail: sddefault.jpg (122kb)
         "box_url":        "https://app.box.com/s/wlxr4eayooeyxs3l49hejiwz2w66ip0o",
         "published":      True,
     },
