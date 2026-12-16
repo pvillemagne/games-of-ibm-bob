@@ -1,4 +1,5 @@
 import os
+import time
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
@@ -69,32 +70,35 @@ app.include_router(downloads.router)
 app.include_router(admin.router)
 
 
+# ─── Version statiques (cache-bust) ──────────────────────────────────────────
+_STATIC_VERSION = str(int(time.time()))   # timestamp au démarrage → invalide le cache à chaque deploy
+
 # ─── Routes HTML ──────────────────────────────────────────────────────────────
 @app.get("/", response_class=HTMLResponse)
 async def home(request: Request):
-    return templates.TemplateResponse(request, "index.html")
+    return templates.TemplateResponse(request, "index.html", {"v": _STATIC_VERSION})
 
 
 @app.get("/catalogue", response_class=HTMLResponse)
 async def catalogue(request: Request):
-    return templates.TemplateResponse(request, "catalogue.html")
+    return templates.TemplateResponse(request, "catalogue.html", {"v": _STATIC_VERSION})
 
 
 @app.get("/video/{video_id}", response_class=HTMLResponse)
 async def video_player(request: Request, video_id: int):
-    return templates.TemplateResponse(request, "player.html", {"video_id": video_id})
+    return templates.TemplateResponse(request, "player.html", {"video_id": video_id, "v": _STATIC_VERSION})
 
 
 @app.get("/admin", response_class=HTMLResponse)
 async def admin_dashboard(request: Request):
-    return templates.TemplateResponse(request, "admin.html")
+    return templates.TemplateResponse(request, "admin.html", {"v": _STATIC_VERSION})
 
 
 # ─── Démarrage ────────────────────────────────────────────────────────────────
 @app.on_event("startup")
 async def startup_event():
     create_tables()
-    print("✅ Tables créées / vérifiées")
+    print(f"✅ Tables créées / vérifiées — static v={_STATIC_VERSION}")
 
 
 if __name__ == "__main__":
