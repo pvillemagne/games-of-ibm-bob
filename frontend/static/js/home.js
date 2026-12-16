@@ -190,7 +190,7 @@ function buildEpisodeCard(video) {
 
     const thumbHtml = thumbUrlHD
         ? `<img src="${thumbUrlHD}" alt="${escapeHtml(video.title)}" loading="lazy"
-               onerror="this.src='${thumbUrlSD}'">`
+               onerror="this.onerror=null;this.src='${thumbUrlSD}'">`
         : `<div class="card-thumbnail-placeholder" style="background:linear-gradient(135deg,${houseColor}22,${houseColor}44);">
                <span class="placeholder-icon">${houseIcon}</span>
            </div>`;
