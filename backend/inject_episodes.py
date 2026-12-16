@@ -184,16 +184,25 @@ EPISODES = [
     },
     {
         "episode_number": 7,
-        "title":          "Le Septième Royaume",
-        "description":    "Saison 1, Épisode 7 — Un nouveau royaume se révèle…",
+        "title":          "La sécurité des royaumes est remise en cause !",
+        "description":    "⚔️ Découvrez comment IBM Bob et les technologies de cybersécurité "
+                          "HashiCorp Vault, Claude Mythos et Project Glasswing ouvrent de nouvelles "
+                          "perspectives pour sécuriser le développement logiciel, protéger les secrets, "
+                          "détecter les vulnérabilités et anticiper les nouvelles menaces à l'ère de "
+                          "l'IA générative et agentique.\n\n"
+                          "🚀 Avec Rageevan Thanabalan (Becycure), Alain Airom (IBM) et Patrice "
+                          "Villemagne (Arrow ECS France), explorez les synergies entre l'intelligence "
+                          "artificielle et la cybersécurité pour renforcer la protection de vos "
+                          "applications et défendre vos royaumes numériques !",
         "season":         1,
-        "house":          "",
-        "house_color":    "#1a1a2e",
-        "house_icon":     "🔒",
-        "house_motto":    "Épisode 7 — Le royaume sera révélé…",
-        "category":       "",
-        "youtube_id":     "",
-        "published":      False,
+        "house":          "cybersecurite",
+        "house_color":    "#dc2626",
+        "house_icon":     "🔐",
+        "house_motto":    "Protéger. Détecter. Défendre.",
+        "category":       "cybersecurite",
+        "youtube_id":     "jyvYh_rvTrw",   # ✅ disponible
+        "box_url":        "https://app.box.com/s/ankesnilrnqfm31f543rr7juzrrntcw0",
+        "published":      True,
     },
     {
         "episode_number": 8,

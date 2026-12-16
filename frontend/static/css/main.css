@@ -1233,7 +1233,8 @@ button { cursor: pointer; border: none; background: none; }
 .badge--house-maximo { background: rgba(180,83,9,0.15);   color: #fbbf24; border: 1px solid rgba(180,83,9,0.4); }
 .badge--house-cobol  { background: rgba(29,78,216,0.15);  color: #60a5fa; border: 1px solid rgba(29,78,216,0.4); }
 .badge--house-api          { background: rgba(8,145,178,0.15);  color: #22d3ee; border: 1px solid rgba(8,145,178,0.4); }
-.badge--house-souverainete { background: rgba(190,24,93,0.15);  color: #f472b6; border: 1px solid rgba(190,24,93,0.4); }
+.badge--house-souverainete  { background: rgba(190,24,93,0.15);  color: #f472b6; border: 1px solid rgba(190,24,93,0.4); }
+.badge--house-cybersecurite { background: rgba(220,38,38,0.15);  color: #f87171; border: 1px solid rgba(220,38,38,0.4); }
 
 /* Badge numéro d'épisode (coin sup. gauche de la thumbnail) */
 .ep-badge {
